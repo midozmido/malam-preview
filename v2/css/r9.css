@@ -308,3 +308,33 @@
   .s9.is-on .s9__board{--hh:138px;--sh:clamp(210px,31svh,250px);--gp:13px}
   .s9.is-on .sx-cd__in{padding-bottom:14px}.s9.is-on .sx-cd__acts{padding-top:12px}
 }
+
+/* ══════════ N20: جملة التوجيه فوق صاحب العلم ══════════ */
+.mt__tip{position:absolute;left:0;top:0;z-index:2;width:0;height:0;pointer-events:none}
+.mt__tip span{position:absolute;bottom:0;left:0;translate:-50% 0;width:max-content;padding:.45em 1.1em .58em;border-radius:1.2em;font-weight:700;font-size:clamp(1rem,1.15vw,1.125rem);line-height:1.45;color:var(--ink);background:linear-gradient(180deg,#fff,var(--paper));box-shadow:0 .8em 2em rgb(0 8 12/.45);opacity:0;transform:translateY(10px) scale(.86);transform-origin:50% 100%;transition:opacity .18s,transform .18s}
+.mt__tip span::after{content:"";position:absolute;left:50%;bottom:-5px;width:12px;height:12px;margin-left:-6px;border-radius:0 0 3px;background:var(--paper);rotate:45deg}
+.mt__tip.is-on span{opacity:1;transform:none;transition:opacity .35s,transform .6s cubic-bezier(.3,1.4,.5,1)}
+
+/* ══════════ N21: الباترن فوق اللوجوهات ══════════ */
+@media (min-width:1024px){.tr-deco__o,.tr-deco__m{margin-top:-11vw}}
+@media (max-width:1023px){.tr-deco__o{margin-top:-110px}}
+
+/* ══════════ N22: الفوتر ══════════ */
+.ftr__cols{gap:var(--s-6) clamp(28px,4vw,72px);padding-top:clamp(24px,2.6vw,40px);border-top:1.5px solid rgb(var(--i)/.14)}
+.ftr__cols h3{position:relative;display:flex;align-items:center;gap:10px;margin-bottom:var(--s-3);font-size:clamp(1.25rem,1.5vw,1.5rem);font-weight:900;line-height:1.4;color:#D9461C}   /* برتقالي مَعْلَم أغمق درجة عشان يتقري على الورقة الفاتحة (3.5:1) */
+.ftr__cols h3::before{content:"";width:10px;height:10px;flex:none;border-radius:2px;background:var(--orange);transform:rotate(45deg) scale(.86)}
+.ftr__cols a,.ftr__cols span{font-size:1.0625rem;line-height:1.5}
+.ftr__cols a{background:linear-gradient(var(--orange),var(--orange)) right calc(100% - 7px)/0 2px no-repeat;transition:background-size .45s var(--ease-out)}
+.ftr__cols a[dir="ltr"]{background-position:left calc(100% - 7px)}
+.ftr__cols a:is(:hover,:focus-visible){color:var(--ink);background-size:100% 2px}
+.ftr__call a{color:var(--ink);background:linear-gradient(var(--orange),var(--orange)) right bottom 8px/100% 2.5px no-repeat;font-weight:900}
+.ftr__up{box-shadow:0 10px 24px rgb(var(--i)/.22)}
+.ftr__up:is(:hover,:focus-visible){transform:translateY(-4px)}
+.ftr__legal a{text-decoration:underline;text-decoration-color:transparent;text-underline-offset:6px;transition:text-decoration-color .3s,color .3s}
+.ftr__legal a:is(:hover,:focus-visible){text-decoration-color:currentColor}
+@media (max-width:1023px){.ftr__cols{gap:var(--s-6) 20px}}
+@media (max-width:639px){.ftr__cols nav:nth-child(n+3){padding-top:var(--s-4);border-top:1.5px solid rgb(var(--i)/.1)}}
+/* N19: اللابتوب القصير، العنوان والست كروت في شاشة واحدة */
+@media (min-width:1024px) and (max-height:760px){.mo .cf{--rh:112px}.mo .cf__body{margin-top:38px}.mo .cf__list{gap:16px 0!important}}
+@media (max-width:1023px){.mt__tip span{font-size:.9375rem;padding:.5em .9em .6em;border-radius:1em;white-space:normal;text-align:center;text-wrap:balance}.mt__tip span::after{display:none}}
+@media (max-width:639px){.mt__tip span{max-width:124px}}

@@ -83,9 +83,10 @@
   }
 
   var auto = (function () {
-    var on = false, used = false, tw = null, wait = null, y = { v: 0, p: 0 }, KEYS = ['wheel', 'touchmove', 'mousedown', 'keydown'];
+    var on = false, used = false, landed = false, tw = null, wait = null, y = { v: 0, p: 0 }, KEYS = ['wheel', 'touchmove', 'mousedown', 'keydown'];
     var put = function () { if (Math.abs(window.scrollY - y.p) > 60) { off(); return; } y.p = y.v; if (M.lenis) M.lenis.scrollTo(y.v, { immediate: true, force: true }); else window.scrollTo(0, y.v); };
     function off() { if (!on) return; on = false; if (tw) tw.kill(); if (wait) wait.kill(); tw = wait = null; KEYS.forEach(function (k) { window.removeEventListener(k, off, true); }); window.removeEventListener('touchstart', hold, true); window.removeEventListener('touchend', free, true); S.auto = ''; }
+    function arm() { if (on) return; on = true; KEYS.forEach(function (k) { window.addEventListener(k, off, { capture: true, passive: true }); }); window.addEventListener('touchstart', hold, { capture: true, passive: true }); window.addEventListener('touchend', free, { capture: true, passive: true }); }
     function hold() { if (tw) tw.pause(); if (wait) wait.pause(); }     // صباع على الشاشة: استنى، ولو اتحرك يبقى سكرول وبنسيبه
     function free() { if (tw) tw.resume(); if (wait) wait.resume(); }
     function go(to, dur, ease, done) { y.v = y.p = window.scrollY; tw = gsap.to(y, { v: to, duration: dur, ease: ease, onUpdate: put, onComplete: function () { tw = null; if (done) done(); } }); }
@@ -93,21 +94,23 @@
       start: function (sec) {                              // sec = الباقي من الثانيتين
         var nav = null; try { nav = performance.getEntriesByType('navigation')[0]; } catch (e) {}
         if (used || !S.live || M.reduce.matches || window.scrollY > 4 || location.hash || (nav && nav.type === 'back_forward')) return;
-        used = on = true; S.auto = 'grow';
-        KEYS.forEach(function (k) { window.addEventListener(k, off, { capture: true, passive: true }); });
-        window.addEventListener('touchstart', hold, { capture: true, passive: true }); window.addEventListener('touchend', free, { capture: true, passive: true });
+        used = true; arm(); S.auto = 'grow';
         wait = gsap.delayedCall(sec === undefined ? 2 : sec, function () { go(Math.ceil(hero.getBoundingClientRect().top + window.scrollY + window.innerHeight * GROW) + 2, 4.4, 'sine.inOut', function () {
           S.auto = 'film'; wait = gsap.delayedCall(12, function () { if (!S.playing && !video.ended) { cue(true); off(); } });   // النت بطيء جدا: بنسيبله الزراير
         }); });
       },
+      /* N19: الفيلم خلص = القسم اللي بعده يطلع بهدوء مرة واحدة، ويقف والعنوان والكروت والشخصية قدام الزائر. أي عجلة أو لمسة أو مفتاح بيوقفها على طول */
       land: function () {
-        if (!on || S.auto !== 'film') return; S.auto = 'land'; if (wait) wait.kill();
-        wait = gsap.delayedCall(3.4, function () {
-          var t = document.getElementById('confusion'); if (!t || document.hidden || S.p < 0.99) { off(); return; }
-          var end = Math.round(t.getBoundingClientRect().top + window.scrollY), H = window.innerHeight;
-          // المسرح لازق والصورة واقفة لحد شاشة واحدة قبل القسم: بننقل المسافة الميتة دي من غير ما حاجة تتحرك، والنزول يبدأ على طول
-          y.v = Math.max(window.scrollY, end - $('.hv__stage', hero).offsetHeight); y.p = window.scrollY; put();
-          go(end, Math.min(3.4, 2.6 + H / 3000), 'sine.inOut', off);
+        if (landed || !S.live || M.reduce.matches) return; landed = true; arm(); S.auto = 'land'; if (wait) wait.kill();
+        wait = gsap.delayedCall(S.blocked ? 3.4 : 0.9, function () {
+          var t = document.getElementById('confusion'), hd = t && $('.cf__head', t), ls = t && $('.cf__list', t); if (!hd || !ls || document.hidden || S.p < 0.99) { off(); return; }
+          var Y = window.scrollY, H = window.innerHeight, top = t.getBoundingClientRect().top + Y, bar = document.querySelector('.hdr'), from = hero.getBoundingClientRect().bottom + Y - $('.hv__stage', hero).offsetHeight;
+          if (Y > from + 60) { off(); return; }            // الزائر نزل بنفسه خلاص
+          var hi = hd.getBoundingClientRect().top + Y - (bar ? bar.offsetHeight + 16 : 80) - 28, need = ls.getBoundingClientRect().bottom + Y - H + 24;   // أقصى نزول والعنوان لسه تحت الهيدر · أقل نزول وآخر كارت باين كله
+          var end = Math.round(Math.min(hi, Math.max(top, need)));
+          // المسرح لازق والصورة واقفة لحد شاشة واحدة قبل القسم: بننقل المسافة الميتة دي من غير ما حاجة تتحرك، والطلوع يبدأ على طول
+          y.v = Math.max(Y, from); y.p = Y; put();
+          go(end, 2.2, 'sine.inOut', off);
         });
       },
       off: off

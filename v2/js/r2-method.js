@@ -72,10 +72,18 @@
     if (env.c.reduce || !HX) { measure(false); var re = function () { measure(false); }; ScrollTrigger.addEventListener('refresh', re); return function () { ScrollTrigger.removeEventListener('refresh', re); }; }
     sec.classList.add('is-live');
     var cur = null, sign = { mtA: 1, mtB: 1 }, near = false, pos = null, last = 0, way = 1, acc = 0, now = -2, mark = '', flipT = 0, off = [];
+    /* N20: توجيه دايم فوق راس صاحب العلم، جملة لكل محطة، وآخرها على «شوف كيف نشتغل». اللمس «اسحب» والماوس «مرّر» */
+    var W1 = window.matchMedia('(hover:none)').matches ? 'اسحب' : 'مرّر';
+    var SAY = [W1 + ' أكثر، ونبدأ الدرب', 'هنا نسمع منك. ' + W1 + ' أكثر', 'انزل أكثر عشان تعرف أكثر', W1 + ' أكثر، باقي خطوة', 'قرّبنا نوصل، كمّل', env.c.desk ? 'اضغط هنا، وشوف كيف نشتغل' : 'اضغط تحت، وشوف شغلنا'];
+    var tip = document.createElement('div'), tipIn = document.createElement('span'), tipAt = -1, tipW = 200, tipUp = 200, tipT = 0; tip.className = 'mt__tip'; tip.setAttribute('aria-hidden', 'true'); tip.appendChild(tipIn); stage.appendChild(tip);
+    var tipFit = function () { tipW = tipIn.offsetWidth; var pr = document.createElement('i'); pr.style.cssText = 'position:absolute;visibility:hidden;height:var(--hx-body)'; stage.appendChild(pr); tipUp = (pr.offsetHeight || 180) * 1.12 + 10; pr.remove(); };
+    var talk = function (i) { if (i === tipAt) return; tipAt = i; clearTimeout(tipT); tip.classList.remove('is-on'); tipT = setTimeout(function () { tipIn.textContent = SAY[i]; tipFit(); tip._v = ''; tip.classList.add('is-on'); step(); }, 180); };
     var on = function (el, ev, fn) { el.addEventListener(ev, fn); off.push(function () { el.removeEventListener(ev, fn); }); };
     var put = function (m, D) {
       var q = at(D), v = 'translate3d(' + (q.x - m.ox).toFixed(2) + 'px,' + (q.y - m.oy).toFixed(2) + 'px,0) skewY(' + q.tilt.toFixed(2) + 'deg) scale(' + q.k.toFixed(4) + ')';
       if (m.v !== v) { m.v = v; m.el.style.transform = v; }
+      if (m === cur && tip) { // الموبايل: الجملة جنب راسه ناحية إيده (عكس العلم)، عشان فوقه كارت المحطة اللي قبلها
+        var half = tipW / 2, tx = G.desk ? q.x : q.x + (m === A ? -1 : 1) * (half + tipUp * 0.17), tv = 'translate3d(' + Math.max(half + 14, Math.min(G.W - half - 14, tx)).toFixed(1) + 'px,' + (q.y - tipUp * q.k * (G.desk ? 1 : 0.57)).toFixed(1) + 'px,0)'; if (tip._v !== tv) { tip._v = tv; tip.style.transform = tv; } }
       if (m === cur) { var y = (q.y - G.H).toFixed(1); if (lit._y !== y) { lit._y = y; lit.style.transform = 'translate3d(0,' + y + 'px,0)'; litIn.style.transform = 'translate3d(0,' + (-y) + 'px,0)'; } }
     };
     var use = function (m) { if (cur === m) return; cur = m; A.el.classList.toggle('is-off', m !== A); B.el.classList.toggle('is-off', m !== B); };
@@ -88,6 +96,7 @@
     var setNow = function (i, reach) {
       var k = i + ':' + reach; if (k === mark) return; mark = k;
       stops.forEach(function (s, j) { s.classList.toggle('is-now', j === i); s.classList.toggle('is-on', j <= reach); });
+      talk(reach);
       if (i >= 0 && i !== now && cur) HX.pulse(cur.key); now = i;
     };
     var step = function (force) {
@@ -125,7 +134,7 @@
     gsap.ticker.add(tick); ScrollTrigger.addEventListener('refresh', refit);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (G) refit(); });
     return function () {
-      gsap.ticker.remove(tick); ScrollTrigger.removeEventListener('refresh', refit); io.disconnect(); off.forEach(function (f) { f(); });
+      clearTimeout(tipT); tip.remove(); gsap.ticker.remove(tick); ScrollTrigger.removeEventListener('refresh', refit); io.disconnect(); off.forEach(function (f) { f(); });
       [A, B].forEach(function (m) { HX.reset(m.key); m.el.style.transform = ''; m.v = ''; m.el.classList.remove('is-off'); });
       lit.style.transform = litIn.style.transform = ''; lit._y = null; cur = null; mark = '';
       stops.concat(meas).forEach(function (s) { s.classList.remove('is-on', 'is-now', 'is-lit'); }); sec.classList.remove('is-live', 'is-near');
