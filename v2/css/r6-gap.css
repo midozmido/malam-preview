@@ -1,0 +1,24 @@
+/* G1 (تأكيد MK): أي عنوان بيثبت تحت الهيدر يبقى بينه وبين الهيدر 50 بكسل أو أكتر، على كل المقاسات. آخر ملف يتحمّل */
+.is-live .wb__grid{padding-top:calc(var(--hdr-h) + 14px)}
+.mo .is-3d .sx__h{top:calc(var(--hdr-h) + 32px)}
+.hw.is-live .hw__head{top:calc(var(--hdr-h) + 34px)}
+@media (max-width:1023px){
+  .is-live .wb__grid{padding-top:calc(var(--hdr-h) + 44px)}
+  .mo .is-3d .sx__h{top:calc(var(--hdr-h) + 38px)}
+  .hw.is-live .hw__head{top:calc(var(--hdr-h) + 40px)}
+  .is-live .yr__cam{--ry:calc(var(--hdr-h) + 34px)}
+}
+
+/* G2: باقي الكروت على نفس النظام (باترن الهوية وحافة النور): الأعمال، خدمات الرئيسية، والطريقة */
+.wx .wc__a{background:var(--k-bg);box-shadow:var(--k-sh)}
+.mo .is-3d .sx-cd__in{background:radial-gradient(90% 46% at 50% 0,rgb(84 150 160/.36),transparent 74%),linear-gradient(180deg,transparent 0,rgb(7 45 56/.94) 46%),radial-gradient(60% 40% at 0 0,rgb(var(--o)/.42),transparent 76%),var(--k-pt) 0 0/104px 64px,linear-gradient(180deg,#0f4552,#052a34);box-shadow:var(--k-sh)}
+.mt .mt__card .mt__in{background:var(--k-bg);box-shadow:var(--k-sh)}
+
+/* كارت الموسم على الموبايل: أطول موسم (رمضان) كان زراره بيتقص تحت الشاشة. المشهد بيطلع شوية والسطور بتتلم */
+@media (max-width:639px) and (min-height:801px) and (max-height:880px){.yr.is-live{--rt:39.6svh}.is-live .yr__cam{--gy:38.8cqh;--mb:14cqh;--sz:min(28cqw,12.6cqh)}.is-live .yr__in{gap:6px;padding:11px 18px 12px}.is-live .yr__in dd,.is-live .yr__in div:first-child > dd,.is-live .yr__in dl > div:first-child dd{line-height:1.5}}
+@media (max-width:639px) and (min-height:741px) and (max-height:800px){.yr.is-live{--rt:37svh}.is-live .yr__cam{--gy:36.4cqh;--mb:13cqh;--sz:min(25cqw,11.6cqh)}.is-live .yr__in{gap:5px;padding:10px 16px 10px}.is-live .yr__k{padding:3px 10px 5px}.is-live .yr__in dl > div,.is-live .yr__in dl > div:first-child{padding-block:3px}.is-live .yr__in dd,.is-live .yr__in div:first-child > dd,.is-live .yr__in dl > div:first-child dd{font-size:.875rem;line-height:1.5}.is-live .yr__wa{min-height:44px}}
+@media (max-width:639px) and (max-height:700px){.yr.is-live{--rt:33.4svh}.is-live .yr__cam{--gy:34.4cqh;--mb:11.6cqh}.is-live .yr__in{gap:3px;padding-block:8px}}
+
+/* كارت «من أول نقطة لآخر نقطة» في من نحن: العنوان الطويل كان بيدخل تحت الأيقونة */
+.ab .ab-c__in:has(.ab-r) h2{padding-left:calc(clamp(58px,7vw,108px) + 10px);font-size:clamp(1.5rem,min(2.75vw,5.4svh),2.9rem);text-wrap:balance}
+@media (max-width:639px){.ab .ab-c__in:has(.ab-r) h2{padding-left:52px;font-size:1.5rem}}

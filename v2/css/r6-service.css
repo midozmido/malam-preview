@@ -1,0 +1,60 @@
+/* مَعْلَم — صفحات الخدمات الستة، الجولة 6 (V1 V3 V4 V5 V7 V9). بيتحمّل بعد r6-shared.css */
+
+/* ══════════ V1 و V4: الأيقونات على قوس واسع حوالين المشهد، بعيدة عن راسه، وألوانها من الهوية ══════════ */
+.sv-sc--hero{--ry:calc(var(--h)*.66);--rx:calc(var(--h)*var(--ar)*.5 + 58px);--cy:calc(var(--h)*.5)}
+.sv .sv-sc--hero .sv-ring{left:calc(50% - var(--rx))!important;top:calc(var(--cy) - var(--ry))!important;width:calc(var(--rx)*2)!important;height:calc(var(--ry)*2);aspect-ratio:auto;max-width:none}
+.sv .sv-sc--hero .sv-chips li{left:calc(50% + var(--rx)*var(--sx));top:calc(var(--cy) - var(--ry)*var(--sy));margin:0}
+.sv-sc--hero li:nth-child(1){--sx:-.966;--sy:.26}.sv-sc--hero li:nth-child(2){--sx:-.743;--sy:.669}.sv-sc--hero li:nth-child(3){--sx:.743;--sy:.669}.sv-sc--hero li:nth-child(4){--sx:.966;--sy:.26}.sv-sc--hero li:nth-child(5){--sx:-.29;--sy:.957}.sv-sc--hero li:nth-child(6){--sx:.29;--sy:.957}
+.sv-on .sv-sc li:nth-child(5){--i:4}.sv-on .sv-sc li:nth-child(6){--i:5}
+.sv .sv-chip{--c:clamp(46px,7svh,68px);color:#fff;background:radial-gradient(90% 70% at 28% 6%,rgb(255 236 222/.75),transparent 60%),linear-gradient(150deg,#ff9b6c,#f4683a 46%,#c93f17);box-shadow:inset 0 1.5px 0 rgb(255 255 255/.7),inset 0 -3px 5px rgb(110 26 4/.4),0 0 0 5px rgb(255 160 112/.14),0 14px 30px -6px rgb(var(--o)/.75)}
+.sv li:nth-child(even) > .sv-chip{color:#e24e22;background:linear-gradient(160deg,#fff,#ffe9dc 60%,#f3c9b2);box-shadow:inset 0 1.5px 0 #fff,inset 0 -3px 5px rgb(150 60 20/.22),0 0 0 5px rgb(255 226 207/.13),0 14px 28px -6px rgb(0 8 12/.6)}
+.sv-chip svg .ico__line{stroke-width:4.4}
+.sv .sv-chip .ico__dot{fill:currentColor}
+.js.sv-on .is-in .sv-chip svg{animation:r6-bob 4.6s ease-in-out calc(var(--i)*-.8s) infinite alternate}
+@keyframes r6-bob{from{transform:translateY(-1.6px)}to{transform:translateY(1.6px)}}
+
+/* ══════════ V3: الأرض والضل ══════════ */
+.sv-hero .sv-sc::before{left:0;right:-4%;top:84.5%;height:12.5%;background:radial-gradient(50% 50% at 46% 46%,rgb(0 5 8/.96),rgb(0 7 10/.78) 42%,rgb(0 8 12/.3) 72%,transparent)}
+.sv-hero .sv-sc::after{left:14%;width:122%;top:87%;height:17%;background:radial-gradient(50% 50% at 42% 38%,rgb(0 6 9/.85),rgb(0 8 12/.42) 50%,transparent)}
+@media (min-width:1024px){
+  .sv-hero{--gy:85svh;--ax:30%;--sink:2.6svh}
+  .sv-hero > .sv-planet{display:block;z-index:1;-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 9svh),transparent 99%);mask-image:linear-gradient(180deg,#000 calc(100% - 9svh),transparent 99%)}
+  .sv-hero .sv-dots{display:none}
+  .sv-hero .sv-sc{--h:min(calc(66svh*var(--rel)),calc(45vw/var(--ar)));--mx:max(calc(var(--rx) + 60px),29vw);top:calc(var(--gy) + var(--sink) - var(--h)*.9037);transform:translateX(-50%)}
+  .sv-sc--hero{--ry:min(calc(var(--h)*.68),calc(var(--gy) + var(--sink) - var(--h)*.4037 - var(--hdr-h) - 72px))}
+}
+@media (max-width:1023px){
+  .sv-sc--hero{--rx:min(calc(var(--h)*var(--ar)*.5 + 40px),calc(50vw - 46px));--ry:calc(var(--h)*.62)}
+  .sv-hero{--gy:48svh}.sv-hero .sv-say{padding-top:57svh}
+}
+
+/* ══════════ V5: كارت «وش تاخذ» ══════════ */
+.sv .sv-card__in{border-radius:32px 32px 32px 10px}
+.sv .sv-card__in::after{left:-10%;bottom:auto;top:-16%;width:66%;opacity:.5;background-image:url(../../assets/brand/shapes/mark-glass.svg);-webkit-mask-image:linear-gradient(120deg,#000 10%,transparent 74%);mask-image:linear-gradient(120deg,#000 10%,transparent 74%)}
+.sv .sv-card__in::before{content:"";position:absolute;right:0;bottom:0;left:0;height:4px;background:linear-gradient(270deg,var(--orange),#ffb08a 34%,transparent 78%)}
+.sv .sv-card__n{z-index:1;background:linear-gradient(200deg,#fff,#ffc6a2 26%,#f9703f 64%,rgb(var(--o)/.5));-webkit-background-clip:text;background-clip:text}
+.sv .sv-card :is(h3,p){z-index:1}
+
+/* ══════════ V7: كيف نبدأ، لوحده ══════════ */
+
+/* ══════════ V9: اللي قبلها واللي بعدها ══════════ */
+.sv .sv-nb{padding-block:clamp(40px,8svh,96px) clamp(48px,9svh,110px)}
+.sv .sv-nb__a{min-height:150px;padding:20px 22px;gap:18px;border-radius:30px 30px 10px 30px;overflow:hidden}
+.sv .sv-nb__a--n{border-radius:30px 30px 30px 10px}
+.sv .sv-nb__o{width:112px;height:112px;border-radius:0;background:radial-gradient(42% 9% at 50% 88%,rgb(0 6 9/.85),transparent),radial-gradient(closest-side,rgb(255 150 96/.5),transparent);box-shadow:none;transition:transform .7s var(--ease-out)}
+.sv .sv-nb__o img{inset:0;width:100%;height:100%}
+.sv .sv-nb__t{gap:8px;justify-items:start}
+.sv .sv-nb__t small{padding:3px 14px 4px;border-radius:99px;color:#fff;background:rgb(0 18 24/.7);box-shadow:inset 0 0 0 1px rgb(255 176 138/.6);font-weight:700}
+.sv .sv-nb__t b{font-size:clamp(1.3rem,1.05rem + 1.3vw,2.2rem);line-height:1.3;text-wrap:balance}
+.sv .sv-nb__g{width:52px;height:52px;color:var(--ink);background:linear-gradient(180deg,#ff8a5e,var(--orange) 62%);box-shadow:inset 0 1px 0 rgb(255 255 255/.5),0 12px 26px rgb(var(--o)/.4)}
+@media (hover:hover){.sv .sv-nb__a:hover{transform:translateY(-6px);box-shadow:var(--k-sh),0 0 0 2px rgb(255 150 104/.8)}.sv .sv-nb__a:hover .sv-nb__o{transform:scale(1.1) rotate(-5deg)}.sv .sv-nb__a--p:hover .sv-nb__g{transform:translateX(6px)}.sv .sv-nb__a--n:hover .sv-nb__g{transform:translateX(-6px)}}
+@media (min-width:1024px){.sv .sv-nb__a{min-height:clamp(190px,26svh,250px);padding:26px 36px;gap:30px}.sv .sv-nb__o{width:clamp(150px,13vw,196px);height:clamp(150px,13vw,196px)}.sv .sv-nb__g{width:64px;height:64px}}
+@media (max-width:639px){.sv .sv-nb__o{width:92px;height:92px}.sv .sv-nb__g{width:44px;height:44px}.sv .sv-nb__a{padding:16px;gap:14px;min-height:132px}}
+/* الحملات: المشهد أعرض وراسه على الشمال، فالقوس أضيق وزواياه غير الباقي */
+.sv--ads .sv-sc--hero li:nth-child(1){--sx:-1;--sy:-.05}.sv--ads .sv-sc--hero li:nth-child(2){--sx:-.94;--sy:.42}.sv--ads .sv-sc--hero li:nth-child(5){--sx:-.16;--sy:.987}.sv--ads .sv-sc--hero li:nth-child(6){--sx:.26;--sy:.965}.sv--ads .sv-sc--hero li:nth-child(3){--sx:.63;--sy:.776}.sv--ads .sv-sc--hero li:nth-child(4){--sx:.88;--sy:.475}
+@media (min-width:1024px){.sv--ads .sv-hero .sv-sc{--h:min(60svh,calc(42vw/var(--ar)));--rx:calc(var(--h)*var(--ar)*.5 + 22px);--mx:max(calc(var(--rx) + 56px),25vw)}}
+/* الموبايل: مفيش أيقونة تستخبى ورا جسمه */
+@media (max-width:1023px){
+  :is(.sv--ads,.sv--web,.sv--brand) .sv-sc--hero li:nth-child(1),.sv--ads .sv-sc--hero li:nth-child(2){display:none}
+  :is(.sv--web,.sv--brand) .sv-sc--hero li:nth-child(2){--sx:-1;--sy:.8}
+}

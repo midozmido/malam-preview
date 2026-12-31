@@ -1,0 +1,77 @@
+/* مَعْلَم — أرض الشخصية على الموبايل والتابلت (الجولة 5، كلام MK: «قاعد فوق الكوكب، عايزه على الكوكب وليه ضل والخلفية وراه»).
+   المشكلة كانت إن رجله على حرف القوس بالظبط، فبيبان متشعلق عليه. القاعدة هنا في كل المشاهد:
+   1) حرف الكوكب بيعدي ورا ساقه، ورجله نازلة جوه الأرض. 2) الأرض منوّرة كفاية عشان الضل يبان. 3) صحرا الشروق وراه. بيتحمّل آخر ملف. */
+
+/* ══════════ الضوء والضل لكل الوضعيات وكل المقاسات (طلب MK) ══════════
+   مصدر واحد: الشروق على شمال الشاشة. فالدفا على كتفه الشمال، والناحية اليمين أبرد، والضل نازل يمين ولقدام. */
+
+/* كل وضع: بقعة نور دافية على الأرض وفوقها ضل ملامسة عريض، ماشيين معاه */
+.hx__shadow{background:radial-gradient(17% 2.7% at 52% 92.9%,rgb(0 7 10/.74),rgb(0 9 13/.36) 52%,transparent),radial-gradient(30% 5.6% at 51% 93.2%,rgb(255 176 128/.34),rgb(var(--o)/.14) 54%,transparent)}
+.hx--seas .hx__shadow{background:radial-gradient(17% 2.7% at 52% 92.9%,rgb(0 40 48/.36),transparent)}
+.hx--conf{--hx-sun:.7}.hx--works{--hx-sun:.65}
+/* ضل كان مقصوص بخط من الشمال، وشعاع بيخلص بخط عند رجله */
+.wb__me::before{background:radial-gradient(35% 50% at 36% 50%,rgb(0 6 9/.9),rgb(0 8 12/.52) 46%,transparent)}
+.mt__spot .mt__beam{background:linear-gradient(to top,transparent,rgb(255 168 120/.3) 16%,rgb(var(--o)/.1) 50%,transparent)}
+
+/* صور الخدمات: نفس تدريج النور اللي على باقي الوضعيات، مقصوص على شكل الصورة (js/r2-service.js بيحط --m) */
+.sv-man{isolation:isolate}
+.sv-man.is-lit::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.8;background:linear-gradient(97deg,rgb(255 172 120) 4%,rgb(255 222 198) 26%,rgb(255 246 238) 44%,rgb(206 214 226) 70%,rgb(160 180 196));-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat}
+.sv-sc::before,.sv-sc::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.sv-sc::before{left:4%;right:0;top:86%;height:12%;background:radial-gradient(50% 50% at 50% 50%,rgb(0 10 14/.86),rgb(0 10 14/.46) 50%,transparent)}
+.sv-sc::after{z-index:-1;left:22%;width:118%;top:88%;height:15%;background:radial-gradient(50% 50% at 50% 40%,rgb(0 12 17/.78),rgb(0 12 17/.34) 48%,transparent);transform:rotate(5deg)}
+.sv-on .sv-walk::before{content:"";position:absolute;left:calc(var(--body)*-.3);top:-1.4svh;width:calc(var(--body)*1.0);height:3.4svh;background:radial-gradient(50% 50% at 50% 50%,rgb(0 8 12/.88),rgb(0 10 14/.42) 48%,transparent);transform:rotate(4deg);transform-origin:20% 50%}
+.wt__ball{top:calc(var(--gy) - var(--bw)*.0165 - 3px - var(--tb)*.12)}
+@media (min-width:1024px){
+  .sv-do,.sv-end,.sv-on .sv-road__st{--sink:2.6svh}
+  .sv-do .sv-sc,.sv-end .sv-sc{top:calc(var(--gy) + var(--sink) - var(--h)*.9037)}
+  .sv-on .sv-walk{top:calc(var(--gy) + var(--sink))}
+  .hw.is-live .hw__man{--hx-y:calc(var(--hx-body)*.07)}
+  .mo .is-3d .hx--sx{--hx-y:calc(var(--R)*-1 + var(--hx-body)*.085)}
+  .pf__me{top:calc(100% - var(--py) + var(--hx-body)*.07)}
+  .pf__cast{top:calc(100% - var(--py) + var(--hx-body)*.07 - 6px)}
+}
+.sv .sv-planet{background:
+  radial-gradient(max(62vw,420px) 6svh at var(--ax,50%) calc(90px + 1.1svh + var(--sink,0px) + .6svh),rgb(255 178 130/.34),rgb(255 150 96/.12) 56%,transparent),
+    radial-gradient(circle at var(--ax,50%) calc(var(--R) + 90px),transparent calc(var(--R) - 1px),rgb(255 176 126/.34) var(--R),rgb(var(--o)/.14) calc(var(--R) + 14px),transparent calc(var(--R) + 60px)),
+    radial-gradient(circle at var(--ax,50%) calc(var(--R) + 90px),#00161b 0,#00161b calc(var(--R) - 40svh),#032b35 calc(var(--R) - 24svh),#0d434d calc(var(--R) - 12svh),#2b5f66 calc(var(--R) - 5svh),#5a6f6c calc(var(--R) - 1.6svh),#94806f calc(var(--R) - 5px),#f0c3a0 calc(var(--R) - 1.5px),transparent var(--R))}
+
+/* الوضع اللي من غير علم مالوش ضل عمود */
+.ab .hx__shadow::before,.yr .hx__shadow::before{background:radial-gradient(17% 34% at 32% 46%,rgb(0 6 9/.95) 30%,transparent),radial-gradient(14% 34% at 66% 58%,rgb(0 6 9/.95) 30%,transparent),radial-gradient(50% 50% at 50% 54%,rgb(0 8 12/.7),transparent)}
+
+@media (max-width:1023px){
+  /* ── الصحرا: نفس صورة «من نحن»، حرفها السفلي مستخبي ورا الكوكب ── */
+  .sv-do__st::before,.sv-on .sv-road__st::before,.sv-end::before,.mo .cf__scene::before,.hw.is-live .hw__sky::before,.mo .is-3d .sx__sky::before,.wt__top::before,.cp__scene::before{
+    content:"";position:absolute;left:0;right:0;pointer-events:none;height:var(--dh);top:calc(var(--hz) - var(--dh) * .74);
+    background:url("../img/r2/about-dunes-sm.webp") var(--dx,34%) 50%/cover no-repeat;
+    -webkit-mask-image:linear-gradient(180deg,transparent 4%,#000 46%,#000 78%,transparent);mask-image:linear-gradient(180deg,transparent 4%,#000 46%,#000 78%,transparent)}
+  .sv-do__st,.sv-road__st,.sv-end{--hz:var(--gy);--dh:46svh}
+
+  /* ── صفحات الخدمات ── */
+  .sv-hero,.sv-do,.sv-end,.sv-on .sv-road__st{--sink:3.4svh}
+  .sv-hero,.sv-end{--gy:45.4svh}
+  .sv-do{--gy:38.6svh}
+  .sv-on .sv-road__st{--gy:77svh}
+  .sv-sc{top:calc(var(--gy) + var(--sink) - var(--h)*.9037)}
+  .sv-on .sv-walk{top:calc(var(--gy) + var(--sink))}
+  .sv-on .sv-step__m{top:calc(var(--gy) + 3svh)}
+  .sv-road__d{top:calc(var(--gy) + 7svh)}
+
+  /* ── الرئيسية ── */
+  .mo .cf{--gh:calc(30px + var(--hx-body)*.14)}
+  .mo .cf__me{top:calc(100% - var(--gh) + var(--hx-body)*.14)}
+  .mo .cf__scene::before{left:calc(50% - 50vw);right:auto;width:100vw}
+  .mo .cf__scene{--hz:calc(100% - var(--gh));--dh:calc(var(--hx-body)*1.7);--dx:40%}
+  .hw.is-live .hw__sky{--hz:calc(100% - var(--ph));--dh:44svh}
+  .mo .is-3d .hx--sx{--hx-y:calc(var(--R)*-1 + var(--hx-body)*.17)}
+  .mo .is-3d .sx__sky{--hz:calc(100% - var(--ph));--dh:36svh}
+  .pf__me{top:calc(100% - var(--py) + var(--hx-body)*.13)}
+  .pf__word{transform:translate(0,40px) scale(1.28)}
+  .pf__me::before{content:"";position:absolute;left:calc(var(--hx-body)*-.75);top:calc(var(--hx-body)*-.11);width:calc(var(--hx-body)*1.5);height:calc(var(--hx-body)*.27);background:radial-gradient(34% 30% at 56% 48%,rgb(0 8 12/.9),rgb(0 10 14/.5) 50%,transparent),radial-gradient(50% 50% at 50% 50%,rgb(255 178 130/.46),rgb(var(--o)/.18) 54%,transparent)}
+  .pf__cast{top:calc(100% - var(--py) + var(--hx-body)*.13 - 6px)}
+
+  /* ── باقي الصفحات ── */
+  .wt__top{--hz:calc(var(--gy) - var(--tb)*.12);--dh:calc(var(--tb)*1.5)}
+  .cp__planet{top:calc(var(--gy) - var(--D)*.1 - var(--pw)*.014)}
+  .cp__scene{--hz:calc(var(--gy) - var(--D)*.05);--dh:calc(var(--D)*1.5)}
+  .yr__me{top:calc(var(--gy) + var(--mb)*.08)}
+}

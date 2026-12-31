@@ -1,0 +1,48 @@
+/* مَعْلَم — قالب الهيرو لكل الصفحات الداخلية (الجولة 4، G8). الأصل: هيرو صفحة الأعمال.
+   اللي بيتغير من صفحة لصفحة: جوه .ih__scene (المشهد)، ووضع الشخصية (من غير علم)، والكلام. كل المقاسات من أربع متغيرات:
+   --mx مكان رجليه بالعرض · --gy خط الأرض · --body طوله · --edge هامش الكلام.
+   الشكل ده كامل من غير جافاسكربت. js/r2-inner-hero.js بيزود حياة الشخصية وبارالاكس هادي بس. */
+.ih{--edge:max(var(--gutter),calc((100vw - var(--container)) / 2 + var(--gutter)));--body:clamp(220px,37svh,370px);--mx:37vw;--gy:82%;position:relative;z-index:1;height:100svh;min-height:560px;overflow:hidden;overflow:clip;--hx-body:var(--body)}
+.ih img{max-width:none}
+.ih__bg,.ih__floor,.ih__scene{position:absolute;inset:0;overflow:hidden}
+.ih__world{position:absolute;left:0;top:0;width:calc(100% + 8vw);height:100%;margin-left:-8vw;object-fit:cover;object-position:0 50%}
+.ih__stars{position:absolute;inset:0 0 50% 0;opacity:.7;background:radial-gradient(1.4px 1.4px at 14% 22%,#fff,transparent),radial-gradient(1px 1px at 27% 48%,#ffe2cf,transparent),radial-gradient(1.5px 1.5px at 41% 14%,#fff,transparent),radial-gradient(1px 1px at 58% 40%,#fff,transparent),radial-gradient(1.6px 1.6px at 71% 20%,#ffe2cf,transparent),radial-gradient(1px 1px at 83% 52%,#fff,transparent),radial-gradient(1.3px 1.3px at 93% 28%,#fff,transparent)}
+.ih__sun{position:absolute;left:-28vw;top:calc(60% - 25vw);width:78vw;height:50vw;background:radial-gradient(50% 50% at 50% 50%,rgb(255 170 104/.62),rgb(var(--o)/.26) 42%,transparent);opacity:.42}
+.ih__dots{position:absolute;left:0;right:0;top:calc(var(--gy) + 16px);height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='22'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop offset='0' stop-color='%23F15C31' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23F15C31' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cellipse cx='32' cy='11' rx='28' ry='10' fill='url(%23g)'/%3E%3Cpath d='M32 6.5L42 11 32 15.5 22 11Z' fill='%23FFB98C'/%3E%3C/svg%3E") 0 0/64px 22px repeat-x}
+.ih__dots--far{top:calc(var(--gy) - 34px);height:14px;background-size:41px 14px;opacity:.5}
+.ih__me{z-index:3;left:var(--mx);top:var(--gy)}
+/* من غير علم: ضل الصندلين بس + ضل طويل، فرجليه لازقة في الأرض */
+.ih .hx__shadow::before,.wt .hx__shadow::before,.ak .hx__shadow::before{background:radial-gradient(17% 34% at 32% 46%,rgb(0 6 9/.95) 30%,transparent),radial-gradient(14% 34% at 66% 58%,rgb(0 6 9/.95) 30%,transparent),radial-gradient(50% 50% at 50% 54%,rgb(0 8 12/.7),transparent)}
+.ih__say{position:absolute;z-index:5;inset-inline-start:var(--edge);top:var(--hdr-h);bottom:6svh;width:min(43vw,660px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:var(--s-3)}
+.ih__kick{display:inline-flex;align-items:center;gap:var(--s-3);min-height:44px;font-size:var(--fs-md);font-weight:500;color:var(--paper-70)}
+.ih__kick .dot{width:12px;height:12px}
+.ih .h-hero{font-size:clamp(2.7rem,min(5.9vw,11svh),6.75rem);line-height:1.18}
+.ih .lead{font-size:clamp(1.0625rem,.9rem + .5vw,1.375rem)}
+.ih__tag{position:absolute;z-index:5;left:var(--mx);top:calc(var(--gy) - var(--body) * 1.2);width:0;height:0}
+.ih__tag span{position:absolute;bottom:0;left:0;transform:translateX(var(--tx,-50%));white-space:nowrap;padding:10px 18px;border-radius:14px;font-size:clamp(.9375rem,.88rem + .3vw,1.0625rem);font-weight:700;line-height:1.5;color:var(--ink);background:linear-gradient(180deg,#fff,#dbe9e6);box-shadow:0 16px 30px -10px rgb(0 8 12/.7),inset 0 1px 0 #fff}
+.ih__tag span::after{content:"";position:absolute;left:calc(var(--tx,-50%) * -1);bottom:-5px;width:12px;height:12px;margin-left:-6px;background:#dbe9e6;border-radius:0 0 3px;transform:rotate(45deg)}
+/* مشهد الأعمال: تلات شاشات عرض على قواعد، رايحة لبعيد على الدرب */
+.ih__scr{position:absolute;width:calc(var(--body) * .92);height:calc(var(--body) * .98);transform-origin:50% 96%}
+.ih__scr:nth-child(3){left:12.5vw;top:calc(var(--gy) - var(--body) * .98 - 20px);transform:scale(.74)}
+.ih__scr:nth-child(2){left:.5vw;top:calc(var(--gy) - var(--body) * .98 - 56px);transform:scale(.47)}
+.ih__scr:nth-child(1){left:-7vw;top:calc(var(--gy) - var(--body) * .98 - 78px);transform:scale(.3)}
+.ih__base{position:absolute;left:12%;bottom:0;width:76%;height:auto}
+.ih__sh{position:absolute;left:0;bottom:-6%;width:104%;height:20%;background:radial-gradient(50% 50% at 50% 50%,rgb(0 8 12/.85),transparent)}
+.ih__pane{position:absolute;left:0;top:0;width:100%;height:71%;border-radius:12px;padding:3%;background:linear-gradient(135deg,#2c7280 0,#0c3a46 26%,#041f28 62%,#5b2a18 100%);box-shadow:inset 0 0 0 1.5px rgb(190 228 224/.5),10px 6px 0 -1px #03202a,0 26px 40px -16px rgb(0 6 10/.9)}
+.ih__pane img{width:100%;height:100%;object-fit:cover;border-radius:8px;display:block}
+.ih__pane::after{content:"";position:absolute;inset:0;border-radius:12px;background:linear-gradient(118deg,rgb(255 255 255/.26) 0,rgb(255 255 255/.05) 24%,transparent 36%)}
+@media (max-width:1023px){
+  .ih{--body:clamp(170px,26svh,330px);--mx:70vw;--gy:54%;--tx:-62%}
+  .ih__world{height:76%}
+  .ih__sun{top:calc(45% - 60vw);width:130vw;height:120vw;left:-50vw}
+  .ih__dots{top:calc(var(--gy) + 12px)}.ih__dots--far{top:calc(var(--gy) - 22px)}
+  .ih__say{inset-inline:var(--gutter);width:auto;top:calc(var(--gy) + 34px);bottom:18px;justify-content:flex-start;gap:var(--s-1)}
+  .ih .h-hero{font-size:clamp(2.5rem,min(11.2vw,6.2svh),5.5rem)}
+  .ih__scr:nth-child(3){left:17vw}.ih__scr:nth-child(2){left:-6vw;top:calc(var(--gy) - var(--body) * .98 - 36px)}.ih__scr:nth-child(1){left:-20vw;top:calc(var(--gy) - var(--body) * .98 - 50px)}
+}
+@media (max-width:1023px) and (max-height:720px){.ih{--gy:49%}}
+/* الدخلة والكلمة بتظهر مع الصفحة */
+.mo .ih__tag span{opacity:0;transform:translateX(var(--tx,-50%)) translateY(10px) scale(.92);transform-origin:50% 100%;transition:opacity .35s,transform .6s var(--ease-out)}
+.mo .ih__tag.is-on span{opacity:1;transform:translateX(var(--tx,-50%))}
+/* أرضية الموقع المشتركة ثابتة هنا: كانت بتترعش وهي بتتزحلق تحت السكرول */
+body:has(main.wx) .world__plane,body:has(main.ak) .world__plane{transform:none!important}

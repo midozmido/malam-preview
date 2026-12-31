@@ -1,0 +1,131 @@
+/* مَعْلَم — الهيرو (الجولة 3): الفيلم بيبدأ إطار في نص الشاشة بنص مقاسها وصورته ثابتة، والسكرول بيكبّره بس لحد ما يملاها، وهناك بيشتغل لوحده.
+   الشكل الأساسي هنا هو آخر مشهد مالي الشاشة والكلمة بالنقط تحت الكوكب (من غير حركة أو من غير جافاسكربت)، و«الحي» كله تحت .js.mo وبيمشّيه js/r2-herovid.js */
+.hv__stage{position:relative;height:100svh;min-height:520px;overflow:hidden;color:var(--ink);background:#010f15}
+.hv__paper,.hv__orbs,.hv__shadow,.hv__video,.hv__poster,.hv__blur,.hv__rim,.hv__sheen,.hv__glow,.hv__hint{display:none}
+.hv__in,.hv__frame,.hv__box{position:absolute;inset:0}
+.hv__box{overflow:hidden;background:#011a20;container-type:size;isolation:isolate}
+/* لوح الفيلم: بيغطي الإطار بنسبته هو، فالكلمة والوهج مربوطين بمكانهم في الصورة على أي شاشة */
+.hv__film{--fw:16;--fh:9;position:absolute;left:50%;top:50%;width:max(100cqw,calc(100cqh*var(--fw)/var(--fh)));aspect-ratio:var(--fw)/var(--fh);transform:translate(-50%,-50%)}
+.hv__film picture,.hv__film img,.hv__film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hv__word{position:absolute;left:40.5%;top:69.8%;width:19%;height:auto;overflow:visible;fill:var(--paper)}
+.hv__word .is-o{fill:var(--orange)}
+
+/* الثابت: كوكب القسم اللي بعده بيطلع 8vw فوق أوله، فبنسيب له مكان تحت الكلمة */
+.hv.hero{padding-bottom:6.5vw;background:#010f15}
+
+/* ══════════ الوضع الحي ══════════ */
+.js.mo .hv.hero{--from:.5;padding-bottom:0;background:none;height:310vh;height:310lvh}                       /* شاشة + مسافة التكبير + مسافة الفيلم وهو شغال */
+.js.mo .hv__stage{position:sticky;top:0;height:100vh;height:100lvh;min-height:0;background:none}
+.js.mo .hv__paper{display:block;position:absolute;inset:0;background:radial-gradient(60% 62% at 50% 46%,rgb(255 255 255/.75),rgb(255 255 255/0) 72%),var(--paper) var(--pat-ink) 0 0/260px auto}
+/* مدارات بالنقط حوالين الإطار: مستوى مايل بمنظور، بيلف بهدوء وبيعدّي من جنبنا مع التكبير */
+.js.mo .hv__orbs{display:block;position:absolute;left:50%;top:50%;width:0;height:0;perspective:1500px;pointer-events:none}
+.hv__orbs-z,.hv__orbs-t{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.hv__orbs-t{transform:rotateX(66deg) rotateZ(-14deg)}
+.hv__orb{position:absolute;max-width:none;width:var(--d);height:var(--d);left:calc(var(--d)/-2);top:calc(var(--d)/-2);overflow:visible;fill:none;stroke:var(--ink);stroke-linecap:round;animation:hvorb var(--t,140s) linear infinite;will-change:transform}
+.hv__orb circle{stroke-width:3.4;stroke-dasharray:.1 11.9;opacity:.3}
+.hv__orb rect{fill:var(--orange);stroke:none}
+.hv__orb .is-k{fill:var(--ink)}
+@keyframes hvorb{to{transform:rotate(360deg)}}
+
+.js.mo .hv__frame{inset:-14px;transform:scale(var(--from));will-change:transform}   /* الزيادة بتودّي الزوايا المدورة برا الشاشة عند 100% */
+.js.mo .hv__box{border-radius:46px}
+.js.mo .hv__shadow{display:block;position:absolute;inset:3% -7% -13% -3%;border-radius:40%;background:radial-gradient(closest-side,rgb(1 28 35/.5),rgb(1 28 35/.24) 54%,rgb(1 28 35/0));transform:translate(2.4%,3%)}
+.js.mo .hv__rim{display:block;position:absolute;inset:0;border-radius:46px;pointer-events:none;box-shadow:inset 0 0 0 2px rgb(255 214 186/.28),inset 0 0 0 13px rgb(0 18 23/.5),inset 0 0 0 15px rgb(255 160 112/.2),inset 18px 20px 44px -20px rgb(255 214 186/.42),inset -24px -28px 68px -24px rgb(0 8 11/.75)}
+.js.mo .hv__rim::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:3px;background:linear-gradient(135deg,#ffe6d6,rgb(255 160 112/.55) 18%,rgb(255 255 255/.05) 46%,rgb(241 92 49/.12) 74%,rgb(255 176 138/.5));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.js.mo .hv__sheen{display:block;position:absolute;inset:-20% 0;pointer-events:none;opacity:0;background:linear-gradient(100deg,rgb(255 236 222/0) 34%,rgb(255 236 222/.06) 44%,rgb(255 236 222/.13) 50%,rgb(255 236 222/.06) 56%,rgb(255 236 222/0) 66%)}
+.js.mo .hv.is-in .hv__sheen{animation:hvsheen 8.5s 1.2s cubic-bezier(.45,.05,.3,1) infinite}
+.js.mo .hv.is-full .hv__sheen{animation:none}
+@keyframes hvsheen{0%{transform:translateX(-62%);opacity:0}5%{opacity:1}26%{opacity:1}32%,100%{transform:translateX(62%);opacity:0}}
+
+/* الصورة الثابتة، والفيلم فوقها، وصورة الختام (لو الجهاز منع التشغيل بس) */
+.js.mo .hv__poster,.js.mo .hv__blur,.js.mo .hv__video{display:block}
+.js.mo .hv__video{opacity:0;transition:opacity .35s linear}
+.js.mo .hv.is-live .hv__video{opacity:1}
+.js.mo .hv__final{display:none}
+.js.mo .hv.is-still .hv__final{display:block;animation:hvfade .8s ease-out both}
+@keyframes hvfade{from{opacity:0}}
+
+/* الختام: الكلمة بتترص نقطة نقطة، والشمس بتتنفس عشان الصورة اللي واقفة ماتبقاش ميتة */
+.js.mo .hv__word g{opacity:0}
+.js.mo .hv__glow{display:block;position:absolute;left:50%;top:62%;width:58%;aspect-ratio:1.5;transform:translate(-50%,-50%);opacity:0;pointer-events:none;background:radial-gradient(50% 50% at 50% 50%,rgb(255 214 164/.5),rgb(255 150 90/.26) 34%,rgb(241 92 49/.08) 62%,transparent)}
+.js.mo .hv.is-end .hv__glow{animation:hvsun 5.6s ease-in-out infinite}
+@keyframes hvsun{0%,100%{opacity:0}50%{opacity:.62}}
+.js.mo .hv.is-end .hv__word path{animation:hvtwk 4.2s calc(1.2s + var(--k)*.13s) ease-in-out infinite}
+@keyframes hvtwk{0%,62%,100%{opacity:1}30%{opacity:.8}}
+
+/* تنويه السكرول: صغير تحت الإطار، وبيرجع تاني بعد ما الفيلم يخلص */
+.js.mo .hv__hint{display:block;position:absolute;z-index:4;left:50%;translate:-50% 0;bottom:calc(clamp(22px,4.4vh,44px) + 100lvh - 100svh);pointer-events:none}
+.hv__hint p{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 20px 0 16px;border-radius:var(--r-full);background:rgb(0 22 28/.84);box-shadow:inset 0 0 0 1px rgb(255 206 176/.26),inset 0 1px 0 rgb(255 255 255/.2),0 14px 34px rgb(0 10 14/.34);color:var(--paper);font-size:var(--fs-sm);font-weight:700;white-space:nowrap}
+.hv__hint i{position:relative;width:19px;height:29px;border:2px solid currentColor;border-radius:11px}
+.hv__hint i::after{content:"";position:absolute;left:50%;top:5px;width:6px;height:6px;margin-left:-3px;background:var(--orange);border-radius:1.5px;transform:rotate(45deg);animation:down 1.9s ease-in-out infinite}
+
+/* بعد الفيلم: زرارين مكان التنويه، وبعدهم الصفحة بتنزل لوحدها على «وش محيّرك». من غير حركة: ثابتين تحت الكلمة */
+.hv__cta{position:absolute;z-index:5;left:50%;bottom:clamp(14px,2.6vh,30px);transform:translateX(-50%);display:flex;gap:12px;max-width:calc(100vw - 40px)}
+.hv__cta .btn{min-height:50px;padding:0 26px}
+.hv__go{background:rgb(0 22 28/.78);box-shadow:inset 0 0 0 1.5px rgb(255 206 176/.34),0 14px 34px rgb(0 10 14/.34);color:var(--paper)}
+.hv__go:hover,.hv__go:focus-visible{background:var(--paper);color:var(--ink)}
+.js.mo .hv__cta{bottom:calc(clamp(14px,2.6vh,30px) + 100lvh - 100svh);opacity:0;visibility:hidden}
+
+/* الشاشات الطولية (موبايل وتابلت بالطول): الفيلم الطولي */
+@media (max-aspect-ratio:1/1){
+  .hv__film{--fw:540;--fh:1168}
+  .hv__word{left:21%;top:72.6%;width:58%}
+  .js.mo .hv.hero{--from:.56}
+  .js.mo .hv__glow{left:37%;top:66%;width:104%}
+  .js.mo .hv__frame{inset:-12px}
+  .js.mo .hv__box,.js.mo .hv__rim{border-radius:40px}
+  .hv__orbs-t{transform:rotateX(60deg) rotateZ(-14deg)}
+  .hv__cta .btn{padding:0 20px;font-size:var(--fs-sm)}
+}
+/* تابلت بالطول وموبايل قصير: الفيلم بيتقص من تحت، فالكلمة أصغر وأعلى عشان الزرارين ياخدوا مكانهم */
+@media (max-aspect-ratio:1/1) and (min-aspect-ratio:11/20){.hv__word{left:31%;top:66.4%;width:38%}}
+
+/* ══════════ كلام الفيلم ══════════
+   النص HTML فوق الفيلم، وتوقيته في js/r2-herovid.js. من غير حركة أو جافاسكربت: الجملة الأخيرة بس فوق صورة الختام.
+   كل مجموعة ليها ضل ناعم وراها (تدريج مش بلور) عشان تتقري على أي لقطة */
+.hv__talk{position:absolute;inset:0;z-index:3;pointer-events:none;color:var(--paper);font-weight:900;line-height:1.35}
+.hv__say{position:absolute;display:none;isolation:isolate}
+.hv__say::before{content:"";position:absolute;z-index:-1;inset:-70px -90px;background:radial-gradient(50% 50% at 50% 50%,rgb(0 16 21/.72),rgb(0 16 21/.42) 46%,transparent)}
+.hv__say p{margin:0;font-size:clamp(1.5rem,2.35vw,2.9rem);white-space:nowrap;text-shadow:0 2px 18px rgb(0 12 16/.7)}
+.hv__say .pt{font-style:normal;color:var(--orange)}
+.hv__say--end{display:block;left:6vw;top:31%;text-align:start}
+.hv__say--end p,.hv__say--walk p{font-size:clamp(2.2rem,4.1vw,5rem);line-height:1.25}
+.js.mo .hv__talk{opacity:0;transition:opacity .3s linear}
+.js.mo .hv.is-live .hv__talk,.js.mo .hv.is-still .hv__talk{opacity:1}
+.js.mo .hv__say{display:block;visibility:hidden}
+/* 1: من عند العميل: جنب راسه على اليمين، والسطور لازقة ناحيته */
+.hv__say--him{left:64.5%;top:27%;display:grid;gap:clamp(10px,1.7vh,18px);text-align:left}
+.hv__say--him p{transform-origin:0 50%}
+.hv__say--calm{left:66%;top:36%}
+.hv__say--calm p{font-size:clamp(2.2rem,3.7vw,4.4rem)}
+/* 2: الخدمات الست: شريط واحد مقسوم ست خانات فوق المشهد، وكل خانة بتنوّر في دورها */
+.hv__say--all{left:50%;top:calc(var(--hdr-h) + 1.2vh);width:min(90vw,1500px);margin-left:calc(min(90vw,1500px)/-2);text-align:center}
+.hv__say--all p{font-size:clamp(1.8rem,min(2.7vw,5vh),3.2rem);line-height:1.3;margin-bottom:clamp(6px,1vh,14px)}
+.hv__say--all ul{display:grid;grid-template-columns:repeat(6,1fr);list-style:none;margin:0;padding:0;border-radius:22px;background:rgb(0 24 31/.74);box-shadow:inset 0 0 0 1.5px rgb(255 206 176/.24),inset 0 1px 0 rgb(255 255 255/.16),0 24px 60px rgb(0 8 12/.4)}
+.hv__say--all li{display:grid;justify-items:center;align-content:center;gap:3px;padding:clamp(7px,1.1vh,14px) 8px;font-size:clamp(.95rem,1.12vw,1.3rem);font-weight:700;line-height:1.4}
+.hv__say--all li + li{box-shadow:1.5px 0 0 -.5px rgb(255 206 176/.2)}
+.hv__say--all b{font-weight:700}
+.hv__say--all svg{width:clamp(28px,min(2.4vw,4.2vh),42px);height:auto;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.hv__say--walk{left:6vw;top:24%}
+@media (max-aspect-ratio:1/1){
+  /* الموبايل: كل الكلام في السما الفاضية فوق راسهم */
+  .hv__say::before{inset:-46px -40px}
+  .hv__say--him,.hv__say--calm,.hv__say--walk,.hv__say--end{left:var(--gutter);right:var(--gutter);top:calc(var(--hdr-h) + 4.6vh);text-align:center}
+  .hv__say--him{gap:6px;text-align:right}.hv__say--him p{transform-origin:100% 100%;font-size:clamp(1.3rem,6vw,2.4rem)}
+  .hv__say--calm p,.hv__say--walk p,.hv__say--end p{font-size:clamp(2.1rem,10vw,4rem)}
+  .hv__say--all{top:calc(var(--hdr-h) + 1.4vh);width:calc(100vw - var(--gutter)*2);margin-left:calc(50vw*-1 + var(--gutter))}
+  .hv__say--all p{font-size:clamp(1.6rem,7.4vw,3rem);margin-bottom:8px}
+  .hv__say--all ul{grid-template-columns:1fr 1fr;border-radius:18px}
+  .hv__say--all li{display:flex;align-items:center;justify-content:flex-start;gap:7px;min-height:clamp(40px,5.8vh,64px);padding:4px 10px;font-size:clamp(.8rem,3.45vw,1.4rem);text-align:right;white-space:nowrap}
+  .hv__say--all li + li{box-shadow:none}
+  .hv__say--all li:nth-child(even){box-shadow:1.5px 0 0 -.5px rgb(255 206 176/.2)}
+  .hv__say--all li:nth-child(n+3){border-top:1px solid rgb(255 206 176/.16)}
+  .hv__say--all svg{flex:none;width:clamp(22px,6vw,36px)}
+}
+/* تابلت وموبايل قصير: الختام سطر واحد فوق العلم، والكلمة مابتلمسش الزراير */
+@media (max-aspect-ratio:1/1) and (min-aspect-ratio:11/20){.hv__say--end{top:calc(var(--hdr-h) + 2vh)}.hv__say--end p{display:inline-block;font-size:clamp(1.7rem,6.8vw,3.6rem)}}
+@media (max-aspect-ratio:11/20) and (max-height:780px){.hv__word{left:26%;top:70.5%;width:48%}}
+@media (max-aspect-ratio:1/1) and (min-aspect-ratio:11/20){.hv__say--end p + p{margin-inline-start:.28em}}
+
+/* من غير حركة: جملة النهاية بس، من غير كلام الفيلم فوقها */
+html:not(.mo) .hv__say--him{display:none}

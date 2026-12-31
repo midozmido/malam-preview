@@ -1,0 +1,63 @@
+/* مَعْلَم — الأعمال ومن نحن والمعالم، الجولة 6. بيتحمّل بعد r6-shared.css */
+
+/* ══════════ الأعمال: W1 خلفية ماشية، W2 أعمال يمين وشمال، W4 من غير الأفاتار، W3 المسافة ══════════ */
+.wx .ih{--gy:84%;height:96svh;min-height:620px}
+.wx .ih__world{animation:none}
+.js.mo .wx .ih__world{animation:wx-drift 38s ease-in-out infinite alternate;transform-origin:50% 70%}
+@keyframes wx-drift{from{scale:1}to{scale:1.09}}
+.js.mo .wx .ih__dots{left:-64px;animation:wx-dots 3.6s linear infinite}
+.js.mo .wx .ih__dots--far{left:-41px;animation:wx-dots2 4.2s linear infinite}
+@keyframes wx-dots{to{transform:translate3d(64px,0,0)}}
+@keyframes wx-dots2{to{transform:translate3d(41px,0,0)}}
+.wx .ih__say{inset-inline:0;width:min(46vw,760px);margin-inline:auto;top:calc(var(--hdr-h) + 30px);bottom:27%;align-items:center;text-align:center}
+.wx .ih__say .lead{max-width:30ch;text-wrap:balance}
+.wx .ih__scene .ih__scr{--w:calc(var(--body) * .92);left:auto;right:auto;transform:scale(var(--sc))}
+.wx .ih__scr.l{left:calc(var(--cx) - var(--w) * .5)!important}.wx .ih__scr.r{right:calc(var(--cx) - var(--w) * .5)!important}
+.wx .ih__scr.n1{--sc:1.02;--cx:12.5vw;top:calc(var(--gy) - var(--body) * .98 + 4px)}
+.wx .ih__scr.n2{--sc:.56;--cx:25vw;top:calc(var(--gy) - var(--body) * .98 - 46px)}
+.wx .ih__scr.n3{--sc:.33;--cx:32.5vw;top:calc(var(--gy) - var(--body) * .98 - 74px)}
+.js.mo .wx .ih__scr .ih__pane{animation:wx-bob 5.2s ease-in-out calc(var(--i) * -1.1s) infinite alternate}
+@keyframes wx-bob{from{transform:translateY(3px)}to{transform:translateY(-7px)}}
+.wx .wt__top{height:calc(var(--tb) * 1.3);--gy:calc(var(--tb) * 1.24);margin-top:calc(var(--tb) * -.12)}
+.wx .wt__h{margin-top:calc(var(--tb) * .12)}
+@media (max-width:1023px){
+  .wx .ih{--gy:50%;height:auto;min-height:0;padding-bottom:8px}
+  .wx .ih::before{content:"";display:block;height:88svh}
+  .wx .ih__say{top:auto;bottom:0;height:calc(50% - 22px);inset-inline:var(--gutter);width:auto;margin:0;align-items:flex-start;text-align:start}
+  .wx .ih__scr.n1{--sc:.8;--cx:22vw}.wx .ih__scr.n2{--sc:.44;--cx:41vw;top:calc(var(--gy) - var(--body) * .98 - 40px)}.wx .ih__scr.n3{--sc:.4;--cx:14vw;top:calc(var(--gy) - var(--body) * .98 - 96px)}
+}
+/* W5: الصورة الصغيرة جوه صورة العمل نفسها، بعيد عن الاسم */
+.wc .wc__t{position:relative;z-index:2}
+
+/* ══════════ من نحن (A1): الكارت نفسه هو الشغل ══════════ */
+.ab .ab-c__in{background:linear-gradient(286deg,#07323d 40%,rgb(7 50 61/.86) 58%,rgb(7 50 61/0) 96%),radial-gradient(64% 70% at 0 0,rgb(var(--o)/.62),rgb(var(--o)/.16) 48%,transparent 78%),var(--k-pt) 0 0/156px 96px,linear-gradient(170deg,#1a5b69,#083a46 52%,#03222b)}
+.ab-c__in::before{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(270deg,var(--orange),#ffb08a 34%,transparent 80%)}
+.ab-c__in::after{content:"";position:absolute;left:-9%;bottom:-17%;width:56%;aspect-ratio:423/320;background:url(../../assets/brand/shapes/mark-outline.svg) center/contain no-repeat;opacity:.16;pointer-events:none}
+.ab-c__md{position:absolute;left:clamp(18px,2.4vw,40px);top:clamp(18px,2.4vw,40px);display:grid;place-items:center;width:clamp(58px,7vw,108px);aspect-ratio:1;border-radius:30%;color:#fff;background:radial-gradient(90% 70% at 28% 6%,rgb(255 236 222/.8),transparent 60%),linear-gradient(150deg,#ff9b6c,#f4683a 46%,#c93f17);box-shadow:inset 0 2px 0 rgb(255 255 255/.7),inset 0 -5px 9px rgb(110 26 4/.42),0 0 0 8px rgb(255 176 138/.13),0 24px 44px -8px rgb(var(--o)/.75)}
+.ab-c__md svg{width:58%;height:58%}
+.ab-c__md .ico__dot{fill:#02303b}
+.is-live .ab-c__in > .ab-c__md{transition:opacity .35s,transform .9s var(--ease-out)}
+.is-live .ab-c.is-next .ab-c__in > .ab-c__md{transform:scale(.6) rotate(-14deg)}
+@media (max-width:639px){.ab-c__md{width:50px;left:14px;top:14px;box-shadow:inset 0 2px 0 rgb(255 255 255/.7),0 0 0 5px rgb(255 176 138/.13),0 14px 26px -8px rgb(var(--o)/.75)}}
+
+/* ══════════ المعالم: S4 كارت الموسم، والكارت بيطلع بمحتواه مش علبة فاضية بتتفرد ══════════ */
+.yr .yr__in,.yr .yr__bk{background:var(--k-bg);box-shadow:var(--k-sh)}
+.yr.is-live .yr__in{background:none;box-shadow:none}
+.yr .yr__bk::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;border-radius:0 0 28px 8px;background:linear-gradient(270deg,var(--orange),#ffb08a 34%,transparent 80%)}
+.yr.is-live .yr__bk,.yr.is-live .yr__c.is-on .yr__bk{transform:none;transition:none}
+.yr.is-live .yr__scan{display:none}
+.yr.is-live .yr__in{transform:translate3d(0,40px,0)}
+.yr.is-live .yr__c.is-on .yr__in{transform:none;transition:opacity .4s ease-out .22s,transform .8s var(--ease-out) .22s}
+.yr.is-live .yr__c.is-on :is(.yr__t,dl > div,.yr__wa,.yr__x,.yr__cd){transition:opacity .4s ease-out calc(.26s + var(--i,0) * .06s),transform .7s var(--ease-out) calc(.24s + var(--i,0) * .06s)}
+.yr.is-live{--run:70svh}
+/* S2: توجيه واضح أول ما الصفحة تفتح */
+.is-live .yr__say span b{color:#d9471f;font-weight:900}
+@media (max-width:639px){.is-live .yr__say span{white-space:normal;width:46vw;text-align:center;font-size:.9375rem}}
+@media (min-width:1024px){.wx .ih{--body:clamp(260px,45svh,460px)}}
+@media (max-width:1023px){.wx .ih{--gy:52%}.wx .ih::before{height:80svh}.wx .ih__scr.n1{--sc:.78;--cx:23vw}.wx .ih__scr.n3,.wx .ih__scr.n2.r{display:none}.wx .ih__scr.l.n2{--sc:.52;--cx:50vw;top:calc(var(--gy) - var(--body) * .98 - 48px)}.wx .ih__say{height:calc(48% - 22px)}}
+@media (max-width:1023px){.wx .ih::before{height:72svh}}
+@media (min-width:640px) and (max-width:1023px){.wx .ih::before{height:62svh}}
+.wc .wc__in{bottom:104px}.wc .wc__in--cut{bottom:98px}
+/* فقاعة أول القايمة ليها مكانها، فماتتقصش تحت الهيرو */
+.wx .wt__top{height:calc(var(--tb) * 1.26 + 50px);--gy:calc(var(--tb) * 1.2 + 50px);margin-top:0}
+@media (max-width:639px){.yr:not(.is-live) .yr__cd{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.yr:not(.is-live) .yr__k{padding-inline:11px;min-width:0}.yr:not(.is-live) .yr__kn b{font-size:1.4rem}.yr:not(.is-live) .yr__kn i{font-size:.8125rem}}

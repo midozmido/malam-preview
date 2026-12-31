@@ -1,0 +1,159 @@
+/* ══════════ 5. الأعمال في الرئيسية (الجولة 3) ══════════
+   كلام MK: «الأفاتار يتحرك من نص الشاشة ويبقى ثابت، وأي مشروع يعدي عليه يشرحه، ويقول للزائر اضغط على المشروع عشان تفتحه».
+   المشهد: كوكب مَعْلَم، والمشاريع أربع لوحات معرض واقفة على أرضه (إطار بحافة، رجلين، وضل)، بتلف حوالين الكوكب واحدة واحدة: تيجي من الشمال، تعدّي ورا صاحب العلم، وتقف قدامه.
+   الشكل الافتراضي ثابت ومقروء (من غير حركة أو من غير جافاسكربت أو شاشة قصيرة): اللوحات مترصصة شبكة. المشهد الحي تحت .hw.is-live، وأماكنه من js/r2-home-works.js (transform و opacity بس). */
+.hw{--R:max(150vw,1500px);--ph:clamp(104px,17svh,190px);--hx-body:clamp(200px,33svh,360px);padding-block:var(--sec)}
+.hw__stage{position:relative}
+.hw__sky{display:none}
+.hw__head{display:grid;gap:var(--s-3);width:100%;max-width:var(--container);margin-inline:auto;padding-inline:var(--gutter)}
+
+/* ── اللوحة: إطار بحافة مشطوفة، الصورة غاطسة جواه، والكلام على لوح زجاج يمين. كلها لينك واحد ── */
+.hw__list{display:grid;gap:clamp(56px,6vw,88px) var(--s-6);width:100%;max-width:var(--container);margin:var(--s-7) auto 0;padding-inline:var(--gutter)}
+.hw-c{position:relative;container-type:inline-size}
+.hw-c__a{position:relative;display:block;border-radius:30px;color:var(--paper)}
+.hw-c__a:focus-visible{outline:3px solid var(--paper);outline-offset:6px}
+.hw-c__box{position:relative;display:grid;grid-template-columns:minmax(0,36fr) minmax(0,64fr);gap:0;padding:11px;border-radius:30px;min-height:330px;
+  background:linear-gradient(158deg,#2d6b78 0,#114654 16%,#052f3a 52%,#011c23 100%);
+  box-shadow:inset 0 1.5px 0 rgb(255 255 255/.5),inset 1.5px 0 0 rgb(255 196 160/.34),inset 0 0 0 1px rgb(var(--p)/.16),inset 0 -3px 0 rgb(0 8 12/.6),0 40px 70px rgb(0 6 10/.5)}
+.hw-c__info{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(16px,3.6cqw,30px) clamp(14px,3.2cqw,28px) clamp(14px,2.8cqw,24px)}
+.hw-c__n{font-family:var(--font-lat);font-weight:600;font-size:1rem;line-height:1.4;color:#FF9A70}
+.hw-c__name{font-size:clamp(1rem,2.6cqw,1.375rem);font-weight:700;line-height:1.45}
+.hw-c--main .hw-c__name{font-size:clamp(1.25rem,3.6cqw,1.875rem);font-weight:900}
+.hw-c__type{font-size:clamp(.9375rem,2cqw,1.0625rem);font-weight:500;color:rgb(var(--p)/.74)}
+.hw-c__line{margin-top:auto;padding-top:var(--s-3);font-size:clamp(1.5rem,5.1cqw,2.75rem);font-weight:900;line-height:1.26;text-wrap:balance}
+.hw-c--ads .hw-c__line{font-size:clamp(1.375rem,4.4cqw,2.375rem)}
+/* زرار الفتح: جوه اللينك الكبير، فالضغط في أي حتة على اللوحة بيفتح */
+.hw-c__go{display:inline-flex;align-items:center;gap:10px;min-height:46px;margin-top:clamp(10px,2.2cqw,20px);padding:0 20px;border-radius:99px;font-weight:700;font-size:1rem;line-height:1;white-space:nowrap;color:var(--ink);background:linear-gradient(180deg,#ff8a60,var(--orange) 62%);box-shadow:inset 0 1px 0 rgb(255 255 255/.5),0 10px 24px rgb(var(--o)/.3)}
+.hw-c__go i{width:8px;height:8px;border-radius:2px;background:var(--ink);transform:rotate(45deg);transition:transform .5s var(--ease-out)}
+.hw-c__pic{order:2;position:relative;display:block;overflow:hidden;border-radius:21px;background:#00161c;box-shadow:0 1px 0 rgb(255 255 255/.14)}
+.hw-c__pic::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 3px 14px rgb(0 5 8/.75),inset 0 0 0 1px rgb(0 10 14/.6),inset 0 -90px 90px -60px rgb(0 10 14/.6);background:linear-gradient(104deg,rgb(255 214 184/.12),transparent 34%);pointer-events:none}
+.hw-c__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* أوضة عرض صغيرة: أرض وحيطة ونور برتقالي نازل من الشمال (للمشاريع اللي مالهاش صور) */
+.hw-c__set{position:absolute;inset:0;background:radial-gradient(58% 60% at 44% 62%,rgb(var(--o)/.5),rgb(var(--o)/.16) 52%,transparent 78%),radial-gradient(60% 24% at 50% 88%,rgb(0 6 9/.55),transparent),linear-gradient(180deg,#02222b 0,#0a4350 66%,#01191f 66.4%,#04303b 100%)}
+.hw-c__set::before{content:"";position:absolute;inset:0;background:url(../../assets/brand/patterns/pattern-mark-tile-dark.svg) 0 0/250px auto;opacity:.32;-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent 66%);mask-image:linear-gradient(180deg,#000 30%,transparent 66%)}
+/* مجسمات المشروع: واقفة قدام الإطار وبعضها طالع براه. --x/--y/--w نسبة من اللوحة، و--sx/--sy/--sr منين بتيجي (للحركة) */
+.hw-c__objs{position:absolute;inset:0;pointer-events:none}
+.hw-o{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:auto;filter:drop-shadow(0 14px 14px rgb(0 6 9/.5))}
+/* المكتب: نفس النور بس سطح واحد (الورق مرصوص عليه) */
+.hw-c--acc .hw-c__set{background:radial-gradient(70% 80% at 30% 30%,rgb(var(--o)/.42),transparent 70%),linear-gradient(150deg,#125463,#05303b 56%,#011a21)}
+.hw-c--acc .hw-c__set::before{-webkit-mask-image:none;mask-image:none;opacity:.22}
+.hw-c--all .hw-c__box{background:linear-gradient(158deg,#ff9f78 0,#e95a30 14%,#8e2f12 46%,#2c1510 100%)}
+.hw-c--all .hw-c__go{background:linear-gradient(180deg,#fff,var(--paper));box-shadow:inset 0 1px 0 #fff,0 10px 24px rgb(0 8 12/.36)}
+.hw-c--all .hw-c__go i{background:var(--orange)}
+.hw-c__fan{position:absolute;inset:0}
+.hw-f{position:absolute;left:50%;top:50%;width:58%;aspect-ratio:16/10;border-radius:14px;overflow:hidden;border:4px solid #0d3f4b;box-shadow:0 0 0 1px rgb(255 255 255/.24),0 18px 34px rgb(0 5 8/.6);transform:translate(-50%,-50%) translate(calc(var(--k) * 40%),calc(var(--k) * var(--k) * -6%)) rotate(calc(var(--k) * 7deg)) scale(calc(1 - var(--k) * var(--k) * .12))}
+.hw-f img{width:100%;height:100%;object-fit:cover}
+.hw-c__shine{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.hw-c__shine i{position:absolute;inset:-20% auto -20% 0;width:32%;background:linear-gradient(90deg,transparent,rgb(255 255 255/.04) 30%,rgb(255 240 228/.17) 50%,rgb(255 255 255/.04) 70%,transparent);opacity:0}
+@media (hover:hover){.hw-c__a:hover .hw-c__go i{transform:rotate(135deg) scale(1.5)}}
+
+/* ── صاحب العلم وكلامه (الثابت: جنب بعض فوق اللوحات) ── */
+.hw__man{position:relative;width:calc(var(--hx-body) * .9);height:calc(var(--hx-body) * 1.1);margin:var(--s-6) auto 0;--hx-x:44%;--hx-y:98%}
+.hx--works{--hx-sun:.5;--hx-gx:44%}
+.hw .hx__glow::before{background:radial-gradient(circle,rgb(var(--o)/.62) 0,rgb(var(--o)/.26) 32%,rgb(var(--o)/.07) 54%,transparent 68%)}
+.hw-say{position:relative;width:min(100% - 2 * var(--gutter),400px);margin:var(--s-4) auto 0;color:var(--ink)}
+.hw-say__t{padding:16px 20px 15px;border-radius:22px;background:linear-gradient(180deg,#fff,#edf4f2 60%,var(--paper));box-shadow:0 18px 44px rgb(0 8 12/.46),inset 0 -2px 0 rgb(var(--i)/.1);font-size:clamp(1rem,.94rem + .3vw,1.1875rem);font-weight:500;line-height:1.55;text-wrap:pretty}
+.hw-say__t:not(.is-on){display:none}
+.hw-say b{font-weight:900}
+.hw-say em{display:flex;align-items:center;gap:9px;margin-top:8px;padding-top:8px;border-top:1px solid rgb(var(--i)/.14);font-style:normal;font-weight:700;font-size:.9em;color:#B23A14}
+.hw-say em::before{content:"";flex:none;width:9px;height:9px;border-radius:2px;background:var(--orange);transform:rotate(45deg)}
+
+@media (min-width:760px){.hw__list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1024px){
+  .hw:not(.is-live) .hw__stage{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:end;column-gap:var(--s-5);max-width:var(--container);margin-inline:auto}
+  .hw:not(.is-live) .hw__head{grid-column:1;grid-row:1}
+  .hw:not(.is-live) .hw-say{grid-column:2;grid-row:1;width:330px;margin:0 0 calc(var(--hx-body) * .5)}
+  .hw:not(.is-live) .hw__man{grid-column:3;grid-row:1;margin:0 0 0 var(--gutter)}
+  .hw:not(.is-live) .hw__list{grid-column:1/-1}
+}
+@media (max-width:759px){
+  .hw{--hx-body:clamp(140px,20svh,176px);--ph:34svh}
+  .hw-c__box{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;min-height:0;padding:9px;border-radius:26px}
+  .hw-c__pic{order:-1;border-radius:18px;min-height:200px}
+  .hw.is-live .hw-c__pic{min-height:0}
+  .hw-c__info{padding:14px 14px 10px}
+  .hw-c__line{font-size:1.75rem}
+  .hw-c--ads .hw-c__line{font-size:1.625rem}
+  .hw-c__name{font-size:1.0625rem}
+  .hw-c--main .hw-c__name{font-size:1.375rem}
+  .hw-c__go{margin-top:12px}
+  .hw-c__objs{bottom:auto;height:var(--pic,218px)}      /* المجسمات على مكان الصورة بس */
+  .hw-o{left:calc(var(--x) * 1.5 + 6%);width:calc(var(--w) * 1.05)}
+}
+
+/* ══════════ المشهد الحي ══════════ */
+.hw.is-live{padding-block:0;height:calc(100svh + var(--run,400svh))}
+.hw.is-live .hw__stage{position:sticky;top:0;height:100svh;overflow:hidden;overflow:clip}
+.hw.is-live .hw__sky{display:block;position:absolute;inset:0;pointer-events:none}
+.hw__stars{position:absolute;inset:0;background:radial-gradient(1.6px 1.6px at 8% 18%,#fff,transparent),radial-gradient(1.2px 1.2px at 17% 36%,#fff,transparent),radial-gradient(1.8px 1.8px at 29% 13%,#ffe2cf,transparent),radial-gradient(1.2px 1.2px at 41% 27%,#fff,transparent),radial-gradient(1.4px 1.4px at 55% 11%,#fff,transparent),radial-gradient(1.2px 1.2px at 72% 34%,#ffe2cf,transparent),radial-gradient(1.7px 1.7px at 86% 19%,#fff,transparent),radial-gradient(1.2px 1.2px at 95% 41%,#fff,transparent);opacity:.6}
+.hw.is-near .hw__stars{animation:hw-tw 5.5s ease-in-out infinite alternate}
+@keyframes hw-tw{from{opacity:.3}to{opacity:.75}}
+.hw__sun{position:absolute;left:0;top:0;width:110vh;height:110vh;margin:-55vh;border-radius:50%;background:radial-gradient(circle,rgb(255 176 120/.5) 0,rgb(var(--o)/.34) 20%,rgb(var(--o)/.14) 44%,transparent 68%);will-change:transform,opacity}
+/* الكوكب: قوس كبير، حافته منوّرة من الشمال، وباترن الهوية غاطس فيه */
+.hw__cap{position:absolute;left:0;right:0;top:calc(100% - var(--ph) - 240px);height:calc(var(--ph) + 240px);
+  background:
+    radial-gradient(circle at var(--px,50%) calc(var(--R) + 240px),transparent calc(var(--R) - 1px),rgb(255 190 156/.5) var(--R),rgb(var(--o)/.2) calc(var(--R) + 8px),transparent calc(var(--R) + 56px)),
+    radial-gradient(56vw 236px at 27% 246px,rgb(var(--o)/.42),rgb(var(--o)/.12) 46%,transparent 72%),
+    radial-gradient(circle at var(--px,50%) calc(var(--R) + 240px),#00141a 0,#001a21 calc(var(--R) - 260px),#02303b calc(var(--R) - 110px),#0a4551 calc(var(--R) - 20px),#3a6a6c calc(var(--R) - 2px),transparent var(--R))}
+.hw__cap::after{content:"";position:absolute;inset:254px 0 0;background:url(../../assets/brand/patterns/pattern-mark-tile-dark.svg) 50% 0/300px auto;opacity:.2;-webkit-mask-image:linear-gradient(180deg,transparent,#000 46%);mask-image:linear-gradient(180deg,transparent,#000 46%)}
+.hw__trail{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.hw__trail circle{fill:none;stroke:rgb(255 226 207/.66);stroke-width:3.4;stroke-linecap:round;stroke-dasharray:.1 22}
+.hw__trail circle+circle{stroke:var(--orange);stroke-width:8;stroke-dasharray:.1 351.9}
+
+.hw.is-live .hw__head{position:absolute;z-index:2;inset:calc(var(--hdr-h) + clamp(6px,1.8svh,22px)) 0 auto;gap:0;max-width:none;padding-inline:max(var(--gutter),(100% - var(--container)) / 2 + var(--gutter));pointer-events:none}
+.hw.is-live .hw__head .h-xl{font-size:clamp(2.5rem,min(4.6vw,8svh),4.75rem);line-height:1.25}
+.hw.is-live .hw__head .lead{font-size:clamp(1rem,min(1.5vw,2.5svh),1.375rem)}
+.hw.is-live .hw__list{position:absolute;inset:0;display:block;max-width:none;margin:0;padding:0;pointer-events:none}
+.hw.is-live .hw-c{position:absolute;left:0;top:0;width:var(--cw);height:var(--ch);transform-origin:50% 100%;visibility:hidden;will-change:transform}
+.hw.is-live .hw-c.is-vis{visibility:visible}
+.hw.is-live .hw-c__a{height:100%;pointer-events:none}
+.hw.is-live .hw-c.is-on .hw-c__a{pointer-events:auto}
+.hw.is-live .hw-c__box{height:100%;min-height:0;box-shadow:inset 0 1.5px 0 rgb(255 255 255/.5),inset 1.5px 0 0 rgb(255 196 160/.34),inset 0 0 0 1px rgb(var(--p)/.16),inset 0 -3px 0 rgb(0 8 12/.6)}
+.hw.is-live .hw-c__img{will-change:transform}
+.hw.is-live .hw-o{will-change:transform}
+/* رجلين اللوحة وضلها على الأرض */
+.hw.is-live .hw-c__a::before,.hw.is-live .hw-c__a::after{content:"";position:absolute;z-index:-1;top:calc(100% - 6px);width:15px;height:calc(var(--leg) + 8px);left:13%;border-radius:0 0 5px 5px;background:linear-gradient(90deg,#8a4a30,#1d6572 24%,#0c4450 50%,#011d24)}
+.hw.is-live .hw-c__a::after{left:auto;right:13%}
+.hw-c__sh{display:none}
+.hw.is-live .hw-c__sh{display:block;position:absolute;left:1%;right:-7%;top:calc(100% + var(--leg) - 17px);height:36px;background:radial-gradient(50% 50% at 48% 50%,rgb(0 6 9/.92),rgb(0 6 9/.55) 48%,transparent)}
+/* عتمة اللوحة وهي بعيدة */
+.hw-c__dim{display:none}
+.hw.is-live .hw-c__dim{display:block;position:absolute;inset:0;border-radius:30px;background:#00161c;opacity:0;pointer-events:none}
+.hw.is-near .hw-c.is-on .hw-c__shine i{animation:hw-shine 5.6s ease-in-out .5s infinite}
+@keyframes hw-shine{0%{opacity:0;transform:translateX(340%) skewX(-20deg)}6%{opacity:1}30%{opacity:1}36%,100%{opacity:0;transform:translateX(-130%) skewX(-20deg)}}
+.hw.is-near .hw-c.is-on .hw-c__go i{animation:hw-beat 1.9s var(--ease-io) infinite}
+@keyframes hw-beat{0%,60%,100%{transform:rotate(45deg) scale(1)}25%{transform:rotate(45deg) scale(1.6)}}
+
+.hw.is-live .hw__man{position:absolute;z-index:4;left:0;top:0;width:0;height:0;margin:0;--hx-x:0px;--hx-y:0px;pointer-events:none;will-change:transform}
+.hw.is-live .hw-say{position:absolute;z-index:5;left:0;top:0;width:var(--sw);height:0;margin:0}
+.hw.is-live .hw-say__t{position:absolute;bottom:0;right:0;left:0;display:block;opacity:0;visibility:hidden;transform-origin:var(--so,78%) 100%;border-radius:22px;will-change:transform,opacity}
+.hw.is-live .hw-say__t::after{content:"";position:absolute;left:calc(var(--so,78%) - 9px);bottom:-7px;width:18px;height:18px;border-radius:4px;background:var(--paper);transform:rotate(45deg);z-index:-1}
+.hw.is-live .hw-say__t.is-vis{visibility:visible;pointer-events:auto;cursor:pointer}
+
+/* الفهرس المرتب على أرض الكوكب */
+.hw.is-live .hw__nav{position:absolute;z-index:6;left:0;right:0;bottom:clamp(4px,1.6svh,18px);display:flex;justify-content:center;gap:clamp(10px,2.4vw,40px);padding-inline:var(--gutter)}
+.hw__nav button{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding-inline:4px;font-size:var(--fs-sm);font-weight:500;color:rgb(var(--p)/.62);white-space:nowrap;transition:color .35s}
+.hw__nav button::before{content:"";width:9px;height:9px;border-radius:2px;background:rgb(var(--p)/.4);transform:rotate(45deg);transition:transform .5s var(--ease-out),background-color .35s}
+.hw__nav button:hover{color:var(--paper)}
+.hw__nav .is-on{color:var(--paper);font-weight:700}
+.hw__nav .is-on::before{background:var(--orange);transform:rotate(45deg) scale(1.5)}
+@media (max-width:759px){
+  .hw__cap{background:
+    radial-gradient(circle at var(--px,50%) calc(var(--R) + 240px),transparent calc(var(--R) - 1px),rgb(255 190 156/.5) var(--R),rgb(var(--o)/.2) calc(var(--R) + 8px),transparent calc(var(--R) + 56px)),
+    radial-gradient(110vw 236px at 22% 262px,rgb(var(--o)/.36),rgb(var(--o)/.1) 46%,transparent 72%),
+    radial-gradient(circle at var(--px,50%) calc(var(--R) + 240px),#00141a 0,#001a21 calc(var(--R) - 330px),#02303b calc(var(--R) - 150px),#0a4551 calc(var(--R) - 20px),#3a6a6c calc(var(--R) - 2px),transparent var(--R))}
+  .hw.is-live .hw__nav{gap:0;padding-inline:8px}
+  .hw__nav button{width:44px;justify-content:center;gap:0;font-size:0}
+  .hw.is-live .hw-say__t{padding:12px 15px 11px;font-size:.9375rem;line-height:1.5}
+  .hw-say em{margin-top:6px;padding-top:6px}
+}
+/* فوق بعض (موبايل وتابلت بالطول): الكلام جنبه مش فوق راسه */
+.hw.is-stack .hw-say__t{bottom:auto;top:0;border-radius:18px;transform-origin:0 30px}
+.hw.is-stack .hw-say__t::after{left:-6px;bottom:auto;top:26px;width:15px;height:15px}
+/* كلمته الأولى وهو لسه في نص الشاشة */
+.hw-hi{display:none}
+.hw.is-live .hw-hi{display:block;position:absolute;z-index:5;left:0;top:0;padding:.5em 1.15em .62em;border-radius:1.25em 1.25em 1.25em .3em;font-weight:700;font-size:clamp(16px,2.2svh,21px);line-height:1.4;white-space:nowrap;color:var(--ink);background:linear-gradient(180deg,#fff,var(--paper));box-shadow:0 .8em 2em rgb(0 8 12/.5);transform-origin:0 100%;opacity:0;pointer-events:none}
+
+/* أرض المشهد بتدوب في ليل القسم اللي بعدها بدل ما تتقطع بخط */
+.hw.is-live .hw__cap{-webkit-mask-image:linear-gradient(#000 calc(240px + var(--ph)*.35),transparent);mask-image:linear-gradient(#000 calc(240px + var(--ph)*.35),transparent)}
+.hw.is-live .hw__sky{-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}

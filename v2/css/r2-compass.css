@@ -1,0 +1,253 @@
+/* مَعْلَم — بوصلة القرار: شاشة نصين.
+   يمين (.cp__sheet) ورقة بيضا فيها الفورم، وشمال (.cp__scene) كوكب مَعْلَم: صاحب العلم على أرضه والبوصلة في قاعدتها جنبه. على الموبايل المشهد فوق والورقة تحته.
+   كل مقاسات المشهد من --D (قطر البوصلة)، ومكان البوصلة --cx، وخط الأرض --gy، ورجل صاحب العلم --ax. الشكل الافتراضي = الصورة الثابتة: البوصلة واقفة ومفتوحة.
+   .is-live بيحطه js/r2-compass.js لما الحركة مسموحة. الحركة transform و opacity بس، والخلفية كلها ثابتة: مفيش حاجة بتتحرك ورا المشهد. */
+body:has(.cp) .world__floor,body:has(.cp) .world__marks{display:none}
+.cp{--wide:0;--D:min(43vw,21svh);--hx-body:calc(var(--D) * .74);--cx:32vw;--gy:calc(var(--hdr-h) + var(--D) * 1.17 + 12px);--ax:calc(var(--cx) + var(--D) * .84);--ay:calc(var(--gy) + var(--D) * .02);--pw:190vw;--plate:calc(var(--gy) + 62px);position:relative;display:flow-root}
+main:has(.cp) + .ftr{margin-top:0;border-radius:0;border-top:1.5px solid rgb(var(--i)/.12)}   /* الصفحة نصين بالظبط: الفوتر بيبدأ بعد الشاشة، مش راكب عليها */
+.cp__scene{position:absolute;inset:0;pointer-events:none}
+.cp__stage{position:relative;height:var(--plate);overflow:hidden;overflow:clip}
+.cp__set{position:absolute;inset:0}
+.cp__sky{position:absolute;inset:0 0 26% 0;opacity:.8;background:
+  radial-gradient(1.4px 1.4px at 8% 24%,#fff,transparent),radial-gradient(1px 1px at 17% 52%,#fff,transparent),radial-gradient(1.6px 1.6px at 29% 16%,#ffe2cf,transparent),radial-gradient(1px 1px at 38% 40%,#fff,transparent),
+  radial-gradient(1.2px 1.2px at 46% 18%,#fff,transparent),radial-gradient(1px 1px at 4% 58%,#ffe2cf,transparent),radial-gradient(1.5px 1.5px at 74% 28%,#fff,transparent),radial-gradient(1px 1px at 86% 47%,#fff,transparent),radial-gradient(1.2px 1.2px at 94% 14%,#fff,transparent),radial-gradient(1px 1px at 22% 34%,#fff,transparent),radial-gradient(1.3px 1.3px at 12% 12%,#fff,transparent)}
+
+/* ── كوكب مَعْلَم: نفس كوكب الموقع كله، وعليه باترن الهوية واسم مَعْلَم بالنقط، والشروق وراه من شمال ── */
+.cp__dawn{--g:calc(var(--D) * 3.1);position:absolute;left:calc(var(--cx) - var(--D) * .1);top:var(--gy);width:var(--g);height:var(--g);margin:calc(var(--g) * -.52) 0 0 calc(var(--g) * -.5);border-radius:50%;background:radial-gradient(closest-side,rgb(255 176 120/.55) 0,rgb(var(--o)/.34) 24%,rgb(var(--o)/.1) 56%,transparent)}
+.cp__planet{--m:url("../img/r2/pf/planet-lg.webp");position:absolute;left:calc(var(--cx) + var(--D) * .42 - var(--pw) * .613);top:calc(var(--gy) - var(--D) * .035 - var(--pw) * .014);width:var(--pw);height:calc(var(--pw) * .375)}
+.cp__ball{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.cp__lit,.cp__ptn{position:absolute;inset:0;overflow:hidden;-webkit-mask:var(--m) 0 0/100% 100%;mask:var(--m) 0 0/100% 100%}
+.cp__lit{background:radial-gradient(38% 62% at 58% 3%,rgb(241 92 49/.62),rgb(176 62 26/.36) 38%,rgb(93 36 19/.16) 66%,transparent)}
+.cp__ptn::before{content:"";position:absolute;left:28%;top:4%;width:66%;height:90%;background:var(--pat-mint) 50% 0/calc(var(--D) * .62) auto;opacity:.5;transform:perspective(calc(var(--D) * 2)) rotateX(48deg);transform-origin:50% 0;-webkit-mask-image:radial-gradient(60% 80% at 50% 0,#000,transparent);mask-image:radial-gradient(60% 80% at 50% 0,#000,transparent)}
+.cp__word{position:absolute;left:61.3%;top:calc(var(--pw) * .014 + var(--D) * .21);width:calc(var(--D) * 1.02);max-width:none;height:auto;margin-left:calc(var(--D) * -.51);opacity:.62;transform:perspective(calc(var(--D) * 2)) rotateX(48deg);transform-origin:50% 0}
+.cp__under,.cp__cast{position:absolute;left:var(--cx);top:var(--gy)}
+.cp__under{width:calc(var(--D) * .86);height:calc(var(--D) * .11);margin:calc(var(--D) * -.045) 0 0 calc(var(--D) * -.43);background:radial-gradient(50% 50% at 50% 50%,rgb(0 6 9/.98) 0,rgb(0 8 12/.72) 42%,transparent)}
+.cp__cast{width:calc(var(--D) * 1.25);height:calc(var(--D) * .15);margin:calc(var(--D) * -.05) 0 0 calc(var(--D) * -.06);background:radial-gradient(100% 50% at 0 50%,rgb(0 8 12/.8) 0,rgb(0 8 12/.5) 40%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%);mask-image:linear-gradient(90deg,transparent,#000 18%);transform:rotate(4deg);transform-origin:0 50%}
+
+/* ══════════ البوصلة ══════════ */
+.cx{position:absolute;left:var(--cx);top:var(--gy);width:0;height:0}
+.cx__pos{position:absolute;left:calc(var(--D) * -.5);top:calc(var(--D) * -1.035);width:var(--D);height:var(--D);perspective:calc(var(--D) * 3)}
+/* القاعدة: ماسكة حرف البوصلة من تحت، وهي المفصّلة اللي بتتعدل عليها */
+.cx__base{position:absolute;max-width:none;left:calc(var(--cx) - var(--D) * .21);top:calc(var(--gy) - var(--D) * .078);width:calc(var(--D) * .42);height:calc(var(--D) * .095);overflow:visible}
+.bs-l{stroke:#ff8a58;stroke-width:3;stroke-linecap:round;stroke-dasharray:.1 11}
+.cx__tilt{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 100% calc(var(--D) * -.1);transform:rotateX(5deg) rotateY(10deg)}
+:where(.cx__tilt > *){position:absolute;inset:0 auto auto 0;width:100%;height:100%;max-width:none}
+.cx__tilt svg{overflow:visible}
+/* السُمك: تمن حلقات ورا بعض، المعدن بينوّر من شمال فوق وبيلقط برتقالي من تحت يمين */
+.cx__side{transform:translateZ(calc(var(--z) * var(--D) * .0125));background:url("../img/r2/compass-side-a.webp") center/100% 100%}
+.cx__side:nth-child(even){background-image:url("../img/r2/compass-side-b.webp")}
+.cx__loop{left:50%;top:auto;bottom:97.2%;width:19%;height:auto;margin-left:-9.5%;transform:translateZ(calc(var(--D) * -.05))}
+.cx__body{transform:translateZ(0)}
+.cx__well{transform:translateZ(calc(var(--D) * -.055));background:radial-gradient(circle at 56% 60%,rgb(255 128 74/.2),transparent 20%),radial-gradient(circle at 38% 34%,rgb(0 6 9/.75),transparent 17%),radial-gradient(closest-side,#0b4552 0,#063039 34%,#021f27 56%,#010f14 66%,rgb(1 15 20/0) 67.4%)}
+.ro-a{fill:#2a6a78}.ro-b{fill:#04252e}.ro-c{fill:#0f4552}.ro-d{fill:#06303a}
+.cx__rose{opacity:.92}
+.cx__hair{stroke:rgb(var(--p)/.2);stroke-width:1.4}
+.cx__sec{opacity:0;transition:opacity .7s ease-out}
+.cx__sec.is-3{opacity:.16}.cx__sec.is-2{opacity:.32}.cx__sec.is-peek{opacity:.24}.cx__sec.is-1{opacity:1}
+.cx__ic{color:rgb(var(--p)/.62);transition:color .5s}
+.cx__icz{transform:scale(1.22);transition:transform .8s var(--ease-out)}
+.cx__ic.is-2,.cx__ic.is-3,.cx__ic.is-peek{color:#fff}
+.cx__ic.is-1{color:#fff}.cx__ic.is-1 .cx__icz{transform:scale(1.5)}
+.cx__ic.is-1 .ico__dot{fill:#fff}
+.cx__az{transform:translateZ(calc(var(--D) * -.045))}
+.az-t{stroke:rgb(var(--p)/.42);stroke-width:2.2}.az-m{stroke:#ffb08a;stroke-width:4}.az-i{fill:#ff8a58;stroke:#ffe1cf;stroke-width:2;stroke-linejoin:round}
+.cx__az svg,.cx__face,.cx__well svg{position:absolute;inset:0;width:100%;height:100%}
+.cx__needle,.cx__nsh{left:44.4%;top:27.6%;width:11.2%;height:44.8%}
+.cx__needle{transform:translateZ(calc(var(--D) * -.018)) rotate(0deg)}
+.cx__needle svg{width:100%;height:100%}
+.nd-b{opacity:.15}.nd-e{fill:none;stroke:rgb(255 244 236/.55);stroke-width:1.4;stroke-linejoin:round}
+.cx__nsh{fill:#000a0e;opacity:.5;transform:translateZ(calc(var(--D) * -.052)) translate(calc(var(--D) * .012),calc(var(--D) * .018)) rotate(0deg)}
+.cx__hub{left:46.6%;top:46.6%;width:6.8%;height:6.8%;border-radius:50%;transform:translateZ(calc(var(--D) * -.008));background:radial-gradient(circle at 34% 28%,#fff 0,#ffe1cf 12%,#ffb08a 28%,#c9562c 62%,#5d2413);box-shadow:0 calc(var(--D) * .006) calc(var(--D) * .016) rgb(0 8 12/.7),0 0 0 calc(var(--D) * .004) rgb(1 24 30/.9)}
+.cx__flare{border-radius:50%;opacity:0;transform:translateZ(1px);background:radial-gradient(closest-side,transparent 55%,rgb(255 150 96/.5) 63.4%,rgb(255 236 220) 65%,rgb(255 150 96/.75) 67%,rgb(var(--o)/.22) 78%,transparent 96%)}
+.cx__face{transform:translateZ(1px)}
+.fc-t{stroke:rgb(var(--p)/.34);stroke-width:2}.fc-d{fill:rgb(var(--p)/.3)}
+.cx__lb text{font-family:var(--font);font-weight:700;font-size:41px;text-anchor:middle;dominant-baseline:central;fill:rgb(var(--p)/.82);transition:fill .5s}
+.cx__lb.is-peek text,.cx__lb.is-2 text,.cx__lb.is-3 text{fill:#fff}
+.cx__lb.is-1 text{fill:#ff9a6c;font-weight:900}
+.cx__sheen{transform:translateZ(2px);opacity:.55;background:url("../img/r2/compass-sheen.webp") center/100% 100%}
+.cx__glass{left:18.4%;top:18.4%;width:63.2%;height:63.2%;border-radius:50%;transform:translateZ(calc(var(--D) * .012));background:radial-gradient(circle at 50% 50%,transparent 62%,rgb(190 226 232/.13) 70%,transparent 71%)}
+.cx__glass i{position:absolute;left:4%;top:3%;width:78%;height:58%;border-radius:50%;background:radial-gradient(60% 62% at 40% 34%,rgb(255 255 255/.34),rgb(210 238 242/.1) 52%,transparent 72%);transform:rotate(-32deg)}
+.cx__glass b{position:absolute;inset:4% 38%;border-radius:40%;background:linear-gradient(90deg,transparent,rgb(255 255 255/.12) 22%,rgb(255 255 255/.03) 60%,rgb(255 255 255/.1) 74%,transparent);transform:rotate(24deg)}
+/* القفل: ست بتلات (ست خدمات) بتلف كل واحدة على طرفها زي بؤبؤ الكاميرا وبتدخل جوه الجسم. مفتوحة هنا، ومقفولة في الافتتاح الحي */
+.cx__iris{left:18.3%;top:18.3%;width:63.4%;height:63.4%;border-radius:50%;overflow:hidden;transform:translateZ(calc(var(--D) * -.002));visibility:hidden}
+.cx__iris svg{width:100%;height:100%}
+.cx__bl{transform:rotate(84deg)}
+.bl-e{fill:none;stroke:#000d12;stroke-opacity:.85;stroke-width:1}.bl-h{fill:none;stroke:#d5ecef;stroke-opacity:calc(.12 + var(--l) * .5);stroke-width:.55;stroke-linecap:round}.bl-d{fill:#ff8a58}
+.cx__lock{left:50%;top:50%;width:0;height:0;transform:translateZ(calc(var(--D) * .006));opacity:0}
+.cx__lock b{--k:calc(var(--D) * .15);position:absolute;left:calc(var(--k) * -.5);top:calc(var(--k) * -.5);width:var(--k);height:var(--k);border-radius:22%;transform:rotate(45deg);background:radial-gradient(circle at 32% 32%,rgb(255 244 236/.95) 0,rgb(255 188 150/.65) 20%,transparent 50%),linear-gradient(135deg,#ffb08a,#f9703f 36%,var(--orange) 62%,#a9300f);box-shadow:inset 0 0 0 calc(var(--k) * .035) rgb(255 236 222/.7),0 0 0 calc(var(--k) * .1) rgb(1 20 26/.75),0 0 calc(var(--k) * .7) rgb(var(--o)/.75)}
+.cx__beam{left:-62%;top:-62%;width:224%;height:224%;transform:translateZ(calc(var(--D) * -.11));opacity:.3}
+.cx__beam i{position:absolute;inset:0;background:url("../img/r2/compass-beam.webp") center/100% 100%}
+/* أرقام الترتيب: زراير نقطة الهوية بتركب على الحافة بعد ما الإبرة تستقر */
+.cx__no{--n:calc(var(--D) * .086);left:50%;top:50%;width:0;height:0;transform:rotate(var(--a)) translateY(calc(var(--D) * -.468)) rotate(calc(var(--a) * -1)) translateZ(calc(var(--D) * .02))}
+.cx__no b{position:absolute;left:calc(var(--n) * -.5);top:calc(var(--n) * -.5);width:var(--n);height:var(--n);display:grid;place-items:center;border-radius:50%;font:600 calc(var(--D) * .048)/1 var(--font-lat);color:var(--ink);background:radial-gradient(circle at 34% 26%,#fff,#ffd9c4 30%,#ff9a6c);box-shadow:0 calc(var(--D) * .008) calc(var(--D) * .02) rgb(0 8 12/.6),inset 0 0 0 1px rgb(255 255 255/.7);opacity:0;transform:scale(.2);transition:opacity .4s,transform .7s cubic-bezier(.3,1.7,.5,1)}
+.cx__no.is-2 b,.cx__no.is-3 b{background:radial-gradient(circle at 34% 26%,#fff,#dee9e6 40%,#9fbab5)}
+.cx__no.is-1 b,.cx__no.is-2 b,.cx__no.is-3 b{opacity:1;transform:none}
+.cx__no.is-2 b{transition-delay:.22s}.cx__no.is-3 b{transition-delay:.44s}
+.cx__no.is-1 b::before{content:"1"}.cx__no.is-2 b::before{content:"2"}.cx__no.is-3 b::before{content:"3"}
+
+/* ── صاحب العلم وكلمته (من غير علم في الصفحة دي، فضل العمود اتشال من تحته) ── */
+.cp__me{left:var(--ax);top:var(--ay)}
+.hx--cp{--hx-sun:.8;--hx-gx:38%;--hx-gy:44%}
+.hx--cp .hx__shadow::before{background:radial-gradient(18% 34% at 31% 44%,rgb(0 6 9/.95) 30%,transparent),radial-gradient(15% 34% at 65% 54%,rgb(0 6 9/.95) 30%,transparent),radial-gradient(50% 50% at 48% 54%,rgb(0 8 12/.72),transparent)}
+.cp__say{position:absolute;left:calc(var(--ax) + var(--hx-body) * .04);top:calc(var(--ay) - var(--hx-body) * 1.12);width:0;height:0}
+.cp__say span{position:absolute;bottom:0;left:0;translate:var(--sx,-66%) 0;width:max-content;max-width:var(--sw,9.4rem);padding:.5em .95em .6em;border-radius:1.2em;font-weight:700;font-size:clamp(13.5px,calc(var(--D) * .048),18px);line-height:1.45;text-align:center;text-wrap:balance;color:var(--ink);background:linear-gradient(180deg,#fff,var(--paper));box-shadow:0 .7em 1.9em rgb(0 8 12/.5),inset 0 1px 0 #fff;transform-origin:66% 100%}
+.cp__say span::after{content:"";position:absolute;z-index:-1;left:62%;bottom:-.34em;width:.95em;height:.95em;border-radius:.16em;background:var(--paper);transform:rotate(45deg)}
+
+/* ══════════ الورقة: الفورم ══════════ */
+.cp__sheet{position:relative;z-index:2;margin-top:calc(var(--plate) - 30px);scroll-margin-top:0;color:var(--ink);background:linear-gradient(200deg,#fff 0,#fff 34%,rgb(255 255 255/0) 78%),var(--paper) var(--pat-ink) 0 0/260px auto;border-radius:32px 32px 0 0;box-shadow:0 -24px 60px rgb(0 8 12/.42),inset 0 1px 0 #fff}
+.cp__paper{position:relative;padding:22px var(--gutter) 40px}
+.cp__top{display:grid;gap:2px;margin-bottom:12px}
+.cp__title{font-size:clamp(2.5rem,1.7rem + 3vw,4.6rem);font-weight:900;line-height:1.2}
+.cp__lead{font-size:clamp(1rem,.92rem + .35vw,1.25rem);font-weight:500;color:var(--ink-70)}
+.cp__q{position:relative}
+.js .cp__bank,html:not(.js) .cp__q{display:none}
+/* التلات خطوات: أرقام على خط، واللي خلصت بتنوّر وبترجّع لها */
+.cp__steps{position:relative;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cp__steps::before,.cp__steps::after{content:"";position:absolute;top:50%;inset-inline:22px;height:3px;margin-top:-1.5px;border-radius:3px;background:rgb(var(--i)/.14)}
+.cp__steps::after{background:var(--orange);transform:scaleX(var(--v,0));transform-origin:100% 50%;transition:transform .9s var(--ease-io)}
+.cp__steps li{position:relative;z-index:1}
+.cp__steps button{display:grid;place-items:center;width:44px;height:44px;font:600 15px/1 var(--font-lat);color:var(--ink-70)}
+.cp__steps button::before{content:"";position:absolute;z-index:-1;inset:6px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px rgb(var(--i)/.22),0 0 0 6px var(--paper);transition:transform .5s var(--ease-out)}
+.cp__steps button.is-on{color:var(--ink)}
+.cp__steps button.is-on::before{background:radial-gradient(circle at 34% 26%,#ffd9c4,#ff8a58 45%,var(--orange));box-shadow:inset 0 1px 0 rgb(255 255 255/.7),0 0 0 6px var(--paper),0 8px 18px rgb(var(--o)/.35)}
+.cp__steps button[aria-current]::before{transform:scale(1.16)}
+.cp__steps button:disabled{cursor:default}
+.cp__count{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cp__step{border:0;margin:0;padding:0;min-width:0;display:grid;gap:10px}
+.cp__step[hidden]{display:none}
+.cp__step legend{padding:0;display:contents}
+.cp__h{font-size:clamp(1.65rem,1.1rem + 1.9vw,2.7rem);font-weight:900;line-height:1.3}
+.cp__h:focus{outline:none}
+.cp__help{display:none}
+.cp__opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.cp__opt{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(8px,.9vw,14px);min-height:64px;padding:8px clamp(10px,1vw,16px);border-radius:16px;text-align:start;font-size:clamp(.95rem,.84rem + .42vw,1.22rem);font-weight:700;line-height:1.4;background:#fff;box-shadow:inset 0 0 0 1.5px rgb(var(--i)/.16),0 6px 16px rgb(var(--i)/.07);transition:transform .6s var(--ease-out)}
+.cp__opt::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2.5px var(--orange),0 14px 30px rgb(var(--o)/.22);background:rgb(var(--o)/.07);opacity:0;transition:opacity .3s}
+.cp__opt > *{position:relative}
+.cp__opt span{text-wrap:balance}
+.cp__opt:hover{transform:translateY(-2px)}
+.cp__opt:hover::before{opacity:.45}
+.cp__opt[aria-pressed="true"]::before{opacity:1}
+.cp__sheet :focus-visible{outline-color:var(--ink)}
+/* إبرة صغيرة في كل اختيار باصّة ناحية خدمته على المينا */
+.cp__ar{width:clamp(32px,2.6vw,42px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 28%,#1b5a68,#04252e 62%,#01151b);box-shadow:inset 0 0 0 1.5px rgb(var(--p)/.3),0 4px 10px rgb(var(--i)/.25)}
+.cp__ar svg{width:100%;height:100%;transform:rotate(var(--a))}
+.cp__ar path:first-child{fill:#ff7a4a}.cp__ar path:last-child{fill:rgb(var(--p)/.75)}
+.cp__tick{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 2px rgb(var(--i)/.3)}
+.cp__opt[aria-pressed="true"] .cp__tick{background:radial-gradient(circle,var(--orange) 0 5px,transparent 5.6px);box-shadow:inset 0 0 0 2px var(--orange)}
+.cp__opts--3{grid-template-columns:minmax(0,1fr)}
+.cp__txt{justify-self:start;min-height:44px;font-weight:700;border-bottom:1.5px solid currentColor}
+
+/* ── القرار: قرار واحد، رقم، وزرار واحد ── */
+.cp__h--res{font-size:clamp(1.05rem,.95rem + .5vw,1.35rem);font-weight:700;color:#b93a14}
+.cr{display:grid;gap:8px}
+.cr__q{font-weight:500;color:var(--ink-70)}
+.cr__name{display:flex;align-items:center;gap:.32em;font-size:clamp(1.9rem,1.2rem + 2.3vw,3.4rem);font-weight:900;line-height:1.22;text-wrap:balance}
+.cr__big{flex:none;width:1.1em;height:1.1em;stroke-width:3.8}
+.cr__say{font-size:clamp(1.12rem,1rem + .6vw,1.5rem);font-weight:700;line-height:1.5}
+.cr__line,.cr__two,.cr__order{font-weight:500;color:var(--ink-70)}
+.cr__order b{font-weight:700;color:var(--ink)}
+.cr__line:empty,.cr__two:empty{display:none}
+.js .cr__cta{display:none}
+.cr__cta{justify-self:start;margin-top:6px}
+.cr__wa{flex:none;width:26px;height:26px;stroke-width:4.4}.cr__wa .ico__dot{fill:var(--ink)}
+.cp__end{display:grid;justify-items:center;gap:12px;margin-top:8px;padding-top:16px;border-top:1.5px dashed rgb(var(--i)/.2);text-align:center}
+.cp__tel{display:grid;gap:8px;width:min(100%,400px)}
+.cp__tel label{font-size:clamp(1.12rem,1rem + .5vw,1.4rem);font-weight:900}
+.cp__tel input{width:100%;height:58px;padding:0 20px;border:0;border-radius:16px;font:600 1.25rem/1 var(--font-lat);letter-spacing:.04em;text-align:center;color:var(--ink);background:#fff;box-shadow:inset 0 0 0 2px rgb(var(--i)/.24),0 8px 20px rgb(var(--i)/.08)}
+.cp__tel input::placeholder{color:rgb(var(--i)/.34)}
+.cp__tel input:focus{outline:3px solid var(--orange);outline-offset:0}
+.cp__tel.is-bad input{box-shadow:inset 0 0 0 2px #b93a14}
+.cp__err{font-weight:700;color:#a9300f}.cp__err:empty{display:none}
+.cp__orb{--orb:clamp(124px,17svh,172px);position:relative;display:grid;place-items:center;margin:calc(var(--orb) * .3) 0 calc(var(--orb) * .26)}
+.cp__ring{position:absolute;inset:-32%;color:rgb(var(--i)/.3)}
+.cp__ring .ring{width:100%}
+.cp__orb .orb{position:relative;background:radial-gradient(circle at 34% 28%,#ffd9c4,#ff8a58 42%,var(--orange));box-shadow:0 0 0 10px rgb(var(--o)/.14),0 18px 44px rgb(var(--o)/.45),inset 0 2px 0 rgb(255 255 255/.6)}
+.cp__orb .orb:hover,.cp__orb .orb:focus-visible{box-shadow:0 0 0 16px rgb(var(--o)/.18),0 22px 54px rgb(var(--o)/.55),inset 0 2px 0 rgb(255 255 255/.6)}
+.cp__ping{position:absolute;inset:0;border-radius:50%;border:2px solid rgb(var(--o)/.6);opacity:0}
+.is-done.is-live .cp__ping{animation:cp-ping 4.4s var(--ease-out) infinite}.is-done.is-live .cp__ping + .cp__ping{animation-delay:2.2s}
+@keyframes cp-ping{0%{opacity:.8;transform:scale(1)}60%,100%{opacity:0;transform:scale(1.5)}}
+.cp__fine{font-size:var(--fs-sm);font-weight:500;color:var(--ink-70)}
+.cp__bank{display:grid;gap:var(--s-7)}
+
+@media (max-width:639px){
+  /* المينا صغيرة: الأيقونات بتكبر، واسم الخدمة بيظهر للي عليها الدور بس */
+  .cx__lb text{font-size:58px;font-weight:900;opacity:0;transition:opacity .5s}
+  .cx__lb.is-1 text{opacity:1}
+  .cx__ic .cx__icz{transform:scale(1.5)}.cx__ic.is-1 .cx__icz{transform:scale(1.75)}
+  .cx__no{--n:calc(var(--D) * .115)}.cx__no b{font-size:calc(var(--D) * .066)}
+  .cp__opts:not(.cp__opts--3) .cp__opt{grid-template-columns:auto minmax(0,1fr)}.cp__opts:not(.cp__opts--3) .cp__tick{display:none}
+}
+@media (min-width:640px) and (max-width:1023px){.cp__paper{max-width:760px;margin-inline:auto;padding-block:36px 56px}.cp__opt{min-height:78px}}
+
+/* ══════════ العريض: نصين جنب بعض ══════════ */
+@media (min-width:1024px),(min-width:640px) and (max-height:579px){
+  .cp{--wide:1;--D:min(22.5vw,38svh);--cx:18vw;--gy:76svh;--pw:142vw;--sx:-56%;--sw:14.5rem}
+  .cp__stage{position:sticky;top:0;height:100svh}
+  .cp__sheet{width:50%;min-height:100svh;margin-top:0;display:grid;align-content:center;border-radius:clamp(32px,3vw,52px) 0 0 clamp(32px,3vw,52px);box-shadow:-30px 0 80px rgb(0 8 12/.45),inset 1px 0 0 #fff}
+  .cp__paper{width:100%;max-width:740px;margin:0;padding:calc(var(--hdr-h) + 6px) var(--gutter) 28px clamp(32px,4vw,72px)}
+  .cp__top{gap:4px;margin-bottom:clamp(10px,2.6svh,30px)}
+  .cp__title{font-size:clamp(2.4rem,min(4.6vw,8.4svh),4.9rem)}
+  .cp__steps{margin-bottom:clamp(6px,2svh,22px)}
+  .cp__step{gap:clamp(8px,1.6svh,18px)}
+  .cp__opts{gap:clamp(8px,1.3svh,14px)}
+  .cp__opt{min-height:clamp(58px,9.4svh,88px)}
+  .cp__opts--3 .cp__opt{font-size:clamp(1.05rem,1.35vw,1.4rem)}
+  .cp__step--res{gap:8px}
+  /* عند القرار: العنوان بيصغر عشان القرار والرقم والزرار كلهم يبانوا في شاشة واحدة */
+  .is-res .cp__title{font-size:clamp(1.25rem,1.6vw,1.6rem)}.is-res .cp__lead{display:none}
+  .is-res .cp__top{margin-bottom:4px}
+  .cp__orb{--orb:clamp(116px,15svh,156px);margin-block:calc(var(--orb) * .26) calc(var(--orb) * .22)}
+  .cp__ring{inset:-28%}
+}
+@media (min-width:640px) and (max-width:1023px) and (max-height:579px){.cp{--gy:80svh}.cp__title{font-size:2rem}.cp__opt{min-height:50px}}
+
+/* اللابتوب القصير: الدايرة جنب الرقم بدل تحته */
+@media (min-width:1024px) and (max-height:859px){
+  .cp__end{grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:clamp(20px,3vw,48px);text-align:start}
+  .cp__tel{justify-self:start}.cp__tel input{text-align:start}
+  .cp__orb{--orb:clamp(112px,18svh,140px);grid-column:2;grid-row:1/3;margin:calc(var(--orb) * .2)}
+  .cp__fine{align-self:start}
+}
+
+/* ══════════ الحي ══════════ */
+.is-live .cx__iris{visibility:visible}
+.is-live .cp__say span{transition:opacity .26s,transform .5s var(--ease-out)}
+.is-live .cp__say.is-off span{opacity:0;transform:translateY(8px) scale(.86)}
+.is-live .cp__say:not(.is-off) span{transition:opacity .4s,transform .8s cubic-bezier(.3,1.5,.5,1)}
+.is-near .cx__needle,.is-near .cx__nsh,.is-near .cx__az,.is-near .cx__beam i,.is-near .cx__sheen,.is-near .cx__tilt{will-change:transform}
+.is-live .cx__flare.is-go{animation:cx-flare 1.7s ease-out}
+@keyframes cx-flare{0%{opacity:0;transform:translateZ(1px) scale(.96)}18%{opacity:1}100%{opacity:0;transform:translateZ(1px) scale(1.16)}}
+
+/* ══════════ الجولة 5: نفَس في الكلام ══════════
+   مجموعات واضحة: العنوان ← السؤال ← الاختيارات. وفي القرار: الاسم وجملة وسطر واحد بس، وبعدهم الرقم والزرار */
+.cp__top{gap:8px;margin-bottom:28px}
+.cp__lead{line-height:1.7}
+.cp__h{line-height:1.4;margin-bottom:8px}
+.cp__opts{gap:12px}
+.cp__opt{line-height:1.55;padding-block:12px}
+.js .cp__out .cr__q,.js .cp__out .cr__two,.js .cp__out .cr__order{display:none}
+.cp__step--res .cp__h--res{margin-bottom:0}
+.cr{gap:16px}
+.cr__name{line-height:1.3}
+.cr__say{font-weight:500;line-height:1.75;max-width:32ch;text-wrap:pretty}
+.cr__line{line-height:1.8;max-width:44ch;text-wrap:pretty}
+.cp__end{gap:18px;margin-top:28px;padding-top:30px}
+.cp__tel{gap:14px}
+.cp__fine{line-height:1.7}
+@media (max-width:639px){.cp__paper{padding-top:32px;padding-bottom:56px}.cp__opt{min-height:76px}}
+@media (min-width:1024px),(min-width:640px) and (max-height:579px){
+  .cp__top{gap:clamp(4px,1svh,10px);margin-bottom:clamp(14px,3.4svh,38px)}
+  .cp__opts{gap:clamp(10px,1.6svh,18px)}
+  .cp__h{margin-bottom:clamp(2px,1svh,12px)}
+  .cp__step--res{gap:clamp(12px,2.2svh,24px)}
+  .cr{gap:clamp(10px,1.9svh,20px)}
+  .is-res .cp__top{margin-bottom:clamp(6px,1.6svh,18px)}
+  .cp__end{gap:clamp(12px,2svh,20px);margin-top:clamp(12px,2.6svh,32px);padding-top:clamp(18px,3svh,36px)}
+}
+/* طلب MK 30/12: البوصلة تخلص لوحدها قبل الختام والفوتر. الورقة بتقفل بحرفها المدوّر، وأرض المشهد بتدوب في الليل من غير خط قطع */
+.cp{padding-bottom:clamp(72px,11svh,130px)}
+.cp__sheet{border-radius:32px}
+@media (min-width:1024px){
+  .cp__sheet{border-radius:clamp(32px,3vw,52px) 0 0 clamp(32px,3vw,52px)}
+  .cp__stage{-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 99%);mask-image:linear-gradient(180deg,#000 80%,transparent 99%)}
+}

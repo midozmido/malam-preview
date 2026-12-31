@@ -1,0 +1,65 @@
+/* مَعْلَم — التصميم الأول: ستايل الرئيسية بس (الهيرو، وش محيّرك، شرايح الخدمات، معرض الأعمال، الثقة) */
+/* ══════════ 1. الهيرو ══════════ */
+.hero{position:relative;z-index:1}
+.hero__stage{position:relative;height:100svh;min-height:620px;display:grid;grid-template-columns:minmax(0,1fr) 55vw;column-gap:var(--s-7);padding:calc(var(--hdr-h) + var(--s-4)) var(--gutter) var(--s-6);overflow:hidden;color:var(--ink)}
+.hero__paper{position:absolute;inset:0;background:var(--paper) var(--pat-ink) 0 0/260px auto}
+.hero__copy{grid-column:1;grid-row:1;position:relative;z-index:1;display:flex;flex-direction:column;padding-top:clamp(8px,5vh,64px);min-width:0}
+.hero__kicker{font-size:var(--fs-md);font-weight:500;margin-bottom:var(--s-4)}
+.hero__h1{width:100%;margin-bottom:var(--s-6)}
+.hero__side{display:grid;gap:var(--s-6)}
+.hero__sub{font-size:clamp(1.0625rem,.9rem + .9vw,1.75rem);font-weight:500;line-height:1.6}
+.hero__btns{display:flex;flex-wrap:wrap;gap:var(--s-3)}
+.hero__hint{margin-top:auto;display:flex;align-items:center;gap:var(--s-4);font-size:var(--fs-md);font-weight:700}
+.hero__slot,.hero__down{display:none}
+/* تنويه السكرول على الموبايل والتابلت: كبسولة فوق آخر المشهد، وبتختفي من أول سكرول */
+/* الغلاف للسكرول والكبسولة للدخول: لو الاتنين على عنصر واحد بيرجّعوها بعد ما تختفي */
+.hero__down{position:absolute;z-index:4;bottom:calc(var(--s-5) + 14px + 100lvh - 100svh);left:50%;translate:-50% 0;pointer-events:none}
+.hero__down p{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 22px 0 18px;border-radius:var(--r-full);background:rgb(0 22 28/.82);box-shadow:inset 0 0 0 1px rgb(255 206 176/.26),inset 0 1px 0 rgb(255 255 255/.2),0 14px 34px rgb(0 10 14/.4);color:var(--paper);font-size:var(--fs-base);font-weight:700;white-space:nowrap;pointer-events:none}
+.hero__down i{position:relative;width:20px;height:30px;border:2px solid currentColor;border-radius:11px}
+.hero__down i::after{content:"";position:absolute;left:50%;top:5px;width:6px;height:6px;margin-left:-3px;background:var(--orange);border-radius:1.5px;transform:rotate(45deg);animation:down 1.9s ease-in-out infinite}
+@keyframes down{0%{transform:translateY(0) rotate(45deg);opacity:0}25%{opacity:1}75%{opacity:1}100%{transform:translateY(11px) rotate(45deg);opacity:0}}
+.hero__media{grid-column:2;grid-row:1;position:relative;z-index:2;border-radius:var(--r-lg);overflow:hidden;background:var(--ink)}
+.hero__media-inner{position:absolute;inset:0;background:var(--ink)}
+.hero__media-inner picture,.hero__poster{position:absolute;inset:0;width:100%;height:100%}
+.hero__poster{object-fit:cover}
+.hero__gl{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s linear}
+.hero__gl.is-on{opacity:1}
+.hero__h1b,.hero__caps,.hero__steps{display:none}
+
+/* الوضع الحي: المسرح لازق (sticky) والسكرول بيمشّي الرحلة. مفيش pin خالص */
+.js.mo .hero{height:calc(var(--jr,7.6) * 100vh);height:calc(var(--jr,7.6) * 100lvh)}
+.js.mo .hero__stage{position:sticky;top:0;height:100vh;height:100lvh;min-height:0;padding-bottom:calc(var(--s-6) + 100lvh - 100svh)}
+.js.mo .hero__h1{width:60vw}
+.js.mo .hero__slot{display:block;grid-column:2;grid-row:1}
+.js.mo .hero__media{grid-column:auto;grid-row:auto;position:absolute;inset:0;border-radius:0;overflow:visible;background:none;visibility:hidden;will-change:clip-path}
+.js.mo .hero__media-inner{will-change:transform}
+.js.mo .hero__h1b{display:block;position:absolute;color:var(--paper);pointer-events:none}
+.js.mo .hero__caps{display:block;position:absolute;inset:auto 0 calc(8vh + 100lvh - 100svh) 0;pointer-events:none}
+.hero__cap{position:absolute;inset-inline:var(--gutter);bottom:0;text-align:center;font-size:clamp(1.75rem,1rem + 3.3vw,4.25rem);font-weight:900;line-height:1.3;color:var(--paper);visibility:hidden;text-shadow:0 2px 30px rgb(0 20 26/.35)}
+.hero__cap i{font-style:normal;color:var(--orange)}
+.hero__cap[data-cap="2"]{color:var(--ink);text-shadow:0 0 22px rgb(255 214 170/.55)}   /* كحلي: القطع الفاتحة بتعدّي من وراها والأبيض كان بيضيع عليها */
+.hero__cap[data-cap="2"] i{color:#fff6ee}
+.hero__cap--ink{color:var(--ink);text-shadow:none}
+.js.mo .hero__steps{display:grid;gap:14px;position:absolute;top:50%;inset-inline-end:clamp(14px,2.2vw,34px);margin-top:-40px;color:var(--paper);opacity:0;pointer-events:none}
+.hero__steps li{width:8px;height:8px;background:currentColor;border-radius:2px;transform:rotate(45deg);opacity:.35;transition:opacity .4s,transform .5s var(--ease-out),background-color .4s}
+.hero__steps li.is-on{opacity:1;transform:rotate(45deg) scale(1.6);background:var(--orange)}
+.hero__media[data-w="2"] .hero__steps li.is-on{background:#fff}
+.hero__media[data-w="3"] .hero__steps{color:var(--ink)}
+/* ══════════ 7. الثقة ══════════ */
+.trust__end{margin-top:var(--s-6);display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-4);font-size:var(--fs-md);font-weight:500}
+@media (max-width:1023px){
+  .js.mo .hero{height:calc(var(--jr,6.6) * 100vh);height:calc(var(--jr,6.6) * 100lvh)}
+  .hero__stage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);row-gap:var(--s-5);padding-bottom:var(--s-5)}
+  .js.mo .hero__stage{padding-bottom:calc(var(--s-5) + 100lvh - 100svh)}
+  .hero__copy{padding-top:var(--s-3)}
+  .hero__kicker{margin-bottom:var(--s-3)}
+  .hero__h1,.js.mo .hero__h1{width:clamp(240px,62vw,520px);margin-bottom:var(--s-5)}
+  .hero__side{gap:var(--s-5)}
+  .hero__hint{display:none}
+  .js.mo .hero__down{display:block}
+  .hero__media{grid-column:1;grid-row:2;min-height:34svh}
+  .js.mo .hero__slot{grid-column:1;grid-row:2;min-height:34svh}
+}
+@media (max-width:639px){
+  .hero__btns .btn{flex:1 1 auto}
+}

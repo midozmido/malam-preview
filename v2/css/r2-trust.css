@@ -1,0 +1,107 @@
+/* ══════════ 7. الشركاء وثقوا فينا (الجولة 3) ══════════
+   كلام MK: القسم عاجبه، بس فيه كلام مقصوص، وصاحب العلم «هو اللي ماسكهم وهو اللي بيديرهم».
+   1) الكلمات: كل كلمة بتظهر وهي كاملة جوه الشاشة بس، وبتدوب قبل ما توصل للحرف (js/r2-trust.js)، ومفيش overflow بيقص نقطها. الثابت: كلهم مرصوصين في سطور.
+   2) القافلة: هو قدّام على أرض الكوكب، ماسك الحبل اللي رابط التسع قطاعات وبيشاور على الطريق. كل المقاسات نسبة من عرض الشاشة (cqw)، فولا راية بتتقص على أي مقاس. */
+.tr{padding-block:calc(var(--sec) * .6) var(--sec);overflow:clip}
+.tr .sec-head{margin-bottom:var(--s-5)}
+.tr-words{display:grid;gap:0;padding-inline:var(--gutter)}
+.tr-row{display:flex;flex-wrap:wrap;justify-content:center;font-size:clamp(3rem,5.5vw,6rem);font-weight:900;line-height:1.62}
+.tr-row li{display:inline-flex;align-items:center;white-space:nowrap}
+.tr-row li:not(:last-child)::after{content:"";width:.2em;height:.2em;margin-inline:.45em;background:var(--orange);border-radius:.03em;transform:rotate(45deg)}
+.tr-row--far{color:#6a8385}   /* لون صريح مش شفافية: الشفافية كانت بتبيّن وصلات الحروف كأنها متاكلة */
+.tr-row--far li::after{opacity:.6}
+.tr:not(.is-live) .tr-row{font-size:clamp(1.75rem,1.1rem + 2.6vw,3.75rem)}
+.tr.is-live .tr-words{padding-inline:0}
+.tr.is-live .tr-row{position:relative;display:block;height:1.62em}
+.tr.is-live .tr-row li{position:absolute;left:0;top:0;opacity:0;will-change:transform,opacity}
+/* النقطة بين كل كلمتين عنصر لوحده في الحركة: بتدوب مع الكلمة اللي قبلها */
+.tr.is-live .tr-row li::after{content:"";position:absolute;right:100%;width:.2em;height:.2em;margin-inline:.45em;background:var(--orange);border-radius:.03em;transform:rotate(45deg)}
+@media (max-width:767px){.tr-row{font-size:clamp(1.9rem,8.6vw,3rem)}}
+
+/* ── القافلة ── --b طول جسمه، --a مكان أول راية من نص الكوكب، --g المسافة بين رايتين */
+.tr-cara{--b:15.6cqw;--me:-.352;--a:-.186;--g:.0772;--tie:calc(var(--b) * .5);--disc:5.5cqw;container-type:inline-size;position:relative;margin-top:var(--s-5)}
+.tr-line{position:relative;height:25cqw}
+.tr-cap{position:absolute;left:0;right:0;bottom:0;height:calc(5cqw + 170px);
+  background:radial-gradient(circle at 50% calc(420cqw + 170px),transparent calc(420cqw - 1px),rgb(255 190 156/.55) 420cqw,rgb(var(--o)/.18) calc(420cqw + 8px),transparent calc(420cqw + 50px)),
+    radial-gradient(40cqw 166px at 16% 176px,rgb(var(--o)/.42),rgb(var(--o)/.12) 46%,transparent 72%),
+    radial-gradient(circle at 50% calc(420cqw + 170px),transparent 0,transparent calc(420cqw - 14cqw),#02303b calc(420cqw - 5cqw),#0a4551 calc(420cqw - 12px),#3a6a6c calc(420cqw - 2px),transparent 420cqw);
+  -webkit-mask-image:linear-gradient(180deg,#000 62%,transparent),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 62%,transparent),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-composite:intersect}
+.tr-pat{position:absolute;left:-60cqw;right:-60cqw;bottom:6cqw;height:12cqw;background:url(../../assets/brand/patterns/pattern-mark-row-dark.svg) 0 100%/55cqw auto repeat-x;opacity:.2;will-change:transform;-webkit-mask-image:linear-gradient(180deg,transparent,#000 60%);mask-image:linear-gradient(180deg,transparent,#000 60%)}
+/* درب النقط: قوس بنفس مركز الكوكب، بيلف حوالينه وهو ماشي */
+.tr-trail{position:absolute;left:-50cqw;width:200cqw;max-width:none;height:4cqw;bottom:calc(5cqw - 12.6cqw + 8.05cqw);overflow:visible;transform-origin:50% 420.5cqw;will-change:transform}
+.tr-trail path{fill:none;stroke:rgb(255 226 207/.62);stroke-width:.24;stroke-linecap:round;stroke-dasharray:.01 1.79}
+.tr-trail path+path{stroke:var(--orange);stroke-width:.52;stroke-dasharray:.01 35.99}
+.tr-stds{position:absolute;inset:0}
+.tr-std,.tr-me{position:absolute;left:calc(50% + var(--u) * 100cqw);bottom:calc(5cqw - var(--u) * var(--u) * 11.9cqw);width:0;height:0}
+.tr-std{--u:calc(var(--a) + var(--k) * var(--g));--h:calc(var(--b) * .86);--w:calc(var(--disc) * .78);transform:rotate(calc(var(--u) * 13.6deg));transform-origin:0 0}
+.tr-std:nth-child(even){--h:calc(var(--b) * .7)}
+.tr-std > *{position:absolute}
+.tr-std__sh{left:calc(var(--w) * -.62);bottom:-.35cqw;width:calc(var(--w) * 1.5);height:1cqw;background:radial-gradient(50% 50% at 46% 50%,rgb(0 6 9/.9),rgb(0 6 9/.4) 55%,transparent)}
+.tr-cart{left:calc(var(--w) * -.5);bottom:0;width:var(--w);max-width:none;height:calc(var(--w) * .469);overflow:visible}
+.tr-cart__b{fill:#0c4a57}
+.tr-cart__h{fill:none;stroke:rgb(255 226 207/.75);stroke-width:1.4;stroke-linecap:round}
+.tr-wh circle{fill:#dee9e6;stroke:#06303a;stroke-width:2.4}
+.tr-wh path{fill:var(--orange)}
+.tr-std__up{left:0;bottom:calc(var(--w) * .4);width:0;height:calc(var(--h) - var(--w) * .4);transform-origin:50% 100%}
+.tr-std__pole{position:absolute;left:-1.5px;bottom:0;width:3px;height:100%;border-radius:3px;background:linear-gradient(90deg,#ffe2cf,#8fb0ae 40%,#2c5b64)}
+.tr-std__disc{position:absolute;left:calc(var(--disc) * -.5);bottom:calc(100% - var(--disc) * .3);display:grid;place-items:center;width:var(--disc);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff,var(--paper) 60%,#c3d3cf);box-shadow:0 0 0 1px rgb(255 255 255/.5),inset 0 -4px 8px rgb(var(--i)/.14),0 8px 22px rgb(0 8 12/.42)}
+.tr-std__disc::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2.5px solid var(--orange);opacity:0;transform:scale(.8)}
+.tr-std__disc img{width:58%;height:auto}
+.tr-std__knot{position:absolute;left:-5px;bottom:calc(var(--tie) - var(--w) * .4 - 5px);width:10px;height:10px;border-radius:3px;background:var(--orange);box-shadow:inset 0 1px 0 rgb(255 255 255/.5),0 2px 4px rgb(0 6 9/.5);transform:rotate(45deg)}
+/* الحبل: من كل راية للي قدامها، وأول واحد مشدود في إيده */
+.tr-rope{right:0;top:auto;bottom:calc(var(--tie) - 3.2cqw * .93);width:calc(var(--g) * 100cqw);max-width:none;height:3.2cqw;overflow:visible;transform-origin:50% 0}
+.tr-rope path{fill:none;stroke:#E4571F;stroke-width:4;vector-effect:non-scaling-stroke}
+.tr-rope path+path{stroke:#FFB184;stroke-width:3.2;stroke-dasharray:2.4 4.6}
+.tr-rope--lead{width:calc((var(--a) - var(--me)) * 100cqw - var(--b) * .272);transform:rotate(-1.7deg);transform-origin:100% 0}
+
+.tr-me{--u:var(--me);--hx-body:var(--b);z-index:3}
+.tr-me .hx{--hx-x:0px;--hx-y:0px;--hx-sun:.5;--hx-gx:46%;--hx-gy:58%}
+.tr-me .hx__glow::before{background:radial-gradient(circle,rgb(var(--o)/.6) 0,rgb(var(--o)/.24) 32%,rgb(var(--o)/.07) 54%,transparent 68%)}
+.tr-rig{position:absolute;inset:0;transform-origin:50% 92.26%}
+.tr-lead{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none}
+.tr.is-rig .hx__shadow::before{opacity:0}
+.tr-top{position:absolute;left:0;top:0;width:100%;height:65.3%;overflow:hidden;transform-origin:51% 99%;-webkit-mask-image:linear-gradient(0deg,transparent,#000 1.9%);mask-image:linear-gradient(0deg,transparent,#000 1.9%)}   /* آخر 12 بكسل بيدوبوا فوق شيت الرجلين: من غير خط وصلة */
+.tr-top img{position:absolute;left:0;top:0;width:100%;height:auto;max-width:none;aspect-ratio:1100/1000}
+.tr-top img+img{opacity:0;transition:opacity .3s linear .14s}
+.tr-top img{transition:opacity .34s ease-out}
+.tr.is-call .tr-top img{opacity:0;transition:opacity .3s linear .14s}
+.tr.is-call .tr-top img+img{opacity:1;transition:opacity .34s ease-out}
+.tr-legs{position:absolute;overflow:hidden}
+.tr-legs img{position:absolute;left:0;top:0;max-width:none;will-change:transform;backface-visibility:hidden}
+
+/* ── الحياة ── */
+.tr.is-near .tr-std__up{animation:tr-sway 1.7s ease-in-out calc(var(--k) * -.31s) infinite alternate}
+@keyframes tr-sway{from{transform:rotate(-1.1deg)}to{transform:rotate(1.5deg)}}
+.tr.is-near .tr-rope:not(.tr-rope--lead){animation:tr-rope 1.7s ease-in-out calc(var(--k) * -.31s) infinite alternate}
+@keyframes tr-rope{from{transform:scaleY(.72)}to{transform:scaleY(1.08)}}
+/* بيلف ينده عليهم: بينوّروا واحد ورا التاني من عنده لآخر القافلة. وكل راية بتنوّر لما اسم قطاعها يعدّي في النص */
+.tr-std__disc{transition:transform .6s var(--ease-out)}
+.tr-std.is-hot .tr-std__disc{transform:translateY(-6%) scale(1.13)}
+.tr-std.is-hot .tr-std__disc::after{opacity:1;transform:none;transition:opacity .4s,transform .6s var(--ease-out)}
+.tr.is-call .tr-std__disc::after{animation:tr-ping 1s var(--ease-out) calc(var(--k) * .13s + .25s) 1}
+@keyframes tr-ping{0%{opacity:0;transform:scale(.8)}25%{opacity:1}100%{opacity:0;transform:scale(1.5)}}
+.tr .trust__end{margin-top:var(--s-5)}
+
+@media (max-width:767px){
+  .tr-cara{--b:39cqw;--me:-.268;--a:-.052;--g:.0625;--disc:10.6cqw}
+  .tr-line{height:52cqw}
+  .tr-std{--w:calc(var(--disc) * .52);--h:calc(var(--b) * 1)}
+  .tr-std:nth-child(even){--h:calc(var(--b) * .7)}
+  .tr-std:nth-child(even) .tr-std__disc{z-index:1}
+  .tr-std__disc::after{inset:-3px;border-width:2px}
+  .tr-std__pole{width:2px;left:-1px}
+  .tr-std__knot{width:7px;height:7px;left:-3.5px;bottom:calc(var(--tie) - var(--w) * .4 - 3.5px)}
+  .tr-rope{height:5cqw;bottom:calc(var(--tie) - 5cqw * .93)}
+  .tr-rope path{stroke-width:3}.tr-rope path+path{stroke-width:2.4}
+  .tr-rope--lead{transform:rotate(-1deg)}
+  .tr-pat{height:22cqw;background-size:120cqw auto;bottom:8cqw}
+  .tr-trail path{stroke-width:.6;stroke-dasharray:.01 3.59}.tr-trail path+path{stroke-width:1.3}
+}
+/* الموبايل: المجالات شريطين صغيرين بيلفّوا، واحد رايح وواحد جاي (طلب MK 30/12) */
+@media (max-width:767px){
+  .tr.is-live .tr-words{display:grid;gap:10px;margin-top:4px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 44px,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,transparent,#000 44px,#000 calc(100% - 44px),transparent)}
+  .tr.is-live .tr-row{height:46px;font-size:1.0625rem}
+  .tr.is-live .tr-row li{display:flex;align-items:center;gap:9px;height:44px;padding:0 17px 0 19px;border-radius:14px;font-size:1.0625rem;font-weight:700;line-height:1;color:var(--paper);background:linear-gradient(180deg,rgb(40 96 108/.9),rgb(7 48 58/.94));box-shadow:inset 0 1px 0 rgb(255 255 255/.28),inset 0 0 0 1px rgb(var(--p)/.16)}
+  .tr.is-live .tr-row li::before,.tr.is-live .tr-row li::after{content:none}
+  .tr.is-live .tr-row li::before{content:"";position:static;flex:none;width:8px;height:8px;margin:0;border-radius:2px;background:var(--orange);transform:rotate(45deg);opacity:1}
+}
